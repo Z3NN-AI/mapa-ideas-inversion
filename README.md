@@ -60,7 +60,7 @@ con Fisher y Munger encima.
 repetidas (46 %) aparecen por primera vez en *El inversor inteligente***. Lo mismo pasa con 26 de los 35 grandes temas
 (los que salen en 6 o más libros). Fisher (1958) estrena 29; ningún otro libro pasa de 17.
 
-![Línea del tiempo: cada libro en su año y cada tema en el año en que aparece por primera vez](img/linea_tiempo.png)
+![Línea del tiempo: una fila por tema; casi todas empiezan en Graham, 1949](img/linea_tiempo.png)
 
 **Diversificar o concentrar.** No es un solo tema sino dos posturas opuestas. Por eso el mapa las pone como dos polos que
 se repelen, y cada libro tira hacia lo que defiende. Graham pide diversificar (25 frases contra 5). Munger, Fisher y
@@ -78,10 +78,14 @@ Hagstrom piden concentrar (0-5, 1-6, 0-5). En total salen 71 frases a favor de d
   ideas, y la lista de lo que solo dice ese libro.
 - **Ficha de cada persona:** las ideas que le atribuyen los libros y, si es un referente (alguien a quien 3 o más libros
   atribuyen ideas), cuántas comparte con los demás referentes.
-- **Línea del tiempo:** casilla que ordena el grafo por años. Cada libro va en el año de su primera edición y cada tema
-  en el año en que aparece por primera vez, unido a los libros que lo repiten después.
-- **Enlaces directos:** `#p:Warren Buffett` abre una ficha, `?tab=personas` abre una pestaña y `?tiempo` abre la línea
-  del tiempo.
+- **Tres vistas** (botones de arriba):
+  - **Red:** el grafo de libros, personas y temas.
+  - **De quién son:** solo personas. El tamaño es el número de ideas que los libros les atribuyen y que salen en varios
+    libros. El grosor de la línea entre dos personas es el número de ideas que los libros atribuyen a las dos.
+  - **Línea del tiempo:** una fila por tema. Arriba están los libros por año de primera edición. El punto grande marca
+    dónde aparece el tema por primera vez y los pequeños, los libros que lo repiten.
+- **Enlaces directos:** `#p:Warren Buffett` abre una ficha, `?vista=personas` o `?vista=tiempo` abre una vista y
+  `?tab=libros` abre una pestaña.
 
 ![Ficha de un libro](img/ficha_libro.png)
 

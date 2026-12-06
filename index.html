@@ -49,6 +49,11 @@
   summary { cursor:pointer; font-weight:600; } summary .muted { font-weight:400; }
   ul { padding-left:18px; margin:6px 0; font-size:13px; } li { margin-bottom:5px; }
   .crono { font-size:12px; color:var(--muted); margin:4px 0 8px; line-height:1.6; } .crono .first { color:var(--fg); font-weight:600; }
+  .vistas { display:flex; gap:0; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--card); }
+  .vistas button { font:inherit; font-size:13px; border:0; background:transparent; color:var(--fg); padding:6px 13px; cursor:pointer; }
+  .vistas button + button { border-left:1px solid var(--line); }
+  .vistas button.on { background:var(--fg); color:var(--card); }
+  #hint { font-size:12px; color:var(--muted); max-width:640px; background:color-mix(in srgb, var(--bg) 80%, transparent); border-radius:8px; padding:2px 6px; }
   .back { font-size:13px; cursor:pointer; color:var(--accent); display:inline-block; margin-bottom:10px; }
 </style>
 </head>
@@ -58,6 +63,7 @@
   <div class="top">
     <input id="find" type="search" placeholder="Buscar libro, persona o tema…" list="names">
     <datalist id="names"></datalist>
+    <span class="vistas"><button data-v="red" class="on">Red</button><button data-v="personas">De quién son</button><button data-v="tiempo">Línea del tiempo</button></span>
     <span class="leg"><span><span class="dot" style="background:var(--libro)"></span>libro</span>
       <span><span class="dot" style="background:var(--persona)"></span>persona</span>
       <span><span class="dot" style="background:var(--tema)"></span>tema (6+ libros)</span>
@@ -69,9 +75,8 @@
       <label><input type="checkbox" id="o-men" checked>menciones</label>
       <label><input type="checkbox" id="o-infl" checked>influencias</label>
       <label><input type="checkbox" id="o-polos" checked>polos</label>
-      <label><input type="checkbox" id="o-misma">ideas comunes entre personas</label>
-      <label title="Cada libro se coloca en el año de su primera edición"><input type="checkbox" id="o-tiempo"><b>línea del tiempo</b></label>
     </span>
+    <span id="hint"></span>
   </div>
 </div>
 <aside id="side"></aside>
@@ -88,47 +93,123 @@ function resize() {
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
   W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
 }
-addEventListener('resize', () => { resize(); draw(); });
+addEventListener('resize', () => { resize(); if (vista === 'tiempo') layoutT(); draw(); });
 
 Promise.all(['data/grafo.json', 'data/ideas.json', 'data/formulas.json'].map(u => fetch(u).then(r => r.json())))
 .then(([g, ideas, form]) => {
   G = g; IDEAS = ideas; FORM = form;
   const mx = t => Math.max(1, ...g.nodes.filter(n => n.tipo === t).map(n => n.masa));
   const M = { persona: mx('persona'), libro: mx('libro'), tema: mx('tema') };
-  all.N = g.nodes.map((n, i) => ({ ...n,
-    r: n.tipo === 'persona' ? 6 + 26 * Math.sqrt(n.masa / M.persona) : n.tipo === 'libro' ? 8 + 12 * Math.sqrt(n.masa / M.libro)
+  const MR = Math.max(1, ...g.nodes.map(n => n.rep_n || 0));
+  all.N = g.nodes.map((n, i) => ({ ...n, rp: 5 + 25 * Math.sqrt((n.rep_n || 0) / MR),  // tamaño en «De quién son»
+    r0: n.tipo === 'persona' ? 6 + 26 * Math.sqrt(n.masa / M.persona) : n.tipo === 'libro' ? 8 + 12 * Math.sqrt(n.masa / M.libro)
        : n.tipo === 'polo' ? 20 : 4 + 7 * Math.sqrt(n.masa / M.tema),
     x: Math.cos(i * 2.4) * (80 + i * 9), y: Math.sin(i * 2.4) * (80 + i * 9), vx: 0, vy: 0 }));
   all.N.forEach(n => byId[n.id] = n);
   all.E = g.edges.map(e => ({ ...e, s: byId[e.a], t: byId[e.b] })).filter(e => e.s && e.t);
   $('#names').innerHTML = all.N.map(n => `<option value="${esc(n.nombre)}">`).join('');
   const h = decodeURIComponent(location.hash.slice(1)), qs = new URLSearchParams(location.search);
-  if (qs.has('tiempo')) $('#o-tiempo').checked = true;
   if (qs.get('tab')) tab = qs.get('tab');
-  filtrar(); resize(); home(); loop(); encuadrar(); if (byId[h]) open(byId[h]);
+  const v0 = qs.has('tiempo') ? 'tiempo' : qs.get('vista') || VT[tab] || 'red'; if (VT[v0]) tab = v0;
+  resize(); setVista(v0); home(); loop(); if (byId[h]) open(byId[h]);
 });
+
+const VT = { tiempo: 'tiempo', personas: 'personas' };  // pestaña del panel → vista del grafo
+const HINT = {
+  red: 'Cada libro se acerca a las personas que nombra, a los libros con los que más ideas comparte y a los temas que trata.',
+  personas: 'Tamaño: ideas que los libros le atribuyen y que salen en varios libros. Línea: ideas que los libros atribuyen a los dos (10 o más). Flecha: influencia.',
+  tiempo: 'Cada fila es un tema que repiten 6 o más libros. El punto grande es el libro donde aparece por primera vez; los pequeños, los que lo repiten después.' };
+let vista = 'red', TL = null;
+function setVista(v) {
+  const antes = vista; vista = v;
+  document.querySelectorAll('.vistas button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('.opt').style.display = $('.leg').style.display = v === 'red' ? '' : 'none';
+  $('#hint').textContent = HINT[v];
+  filtrar(); alpha = 1;
+  if (v === 'tiempo') return;
+  if (antes === 'tiempo' && v === 'red') fit(); else encuadrar();
+}
+document.querySelectorAll('.vistas button').forEach(b => b.onclick = () => {
+  const v = b.dataset.v; setVista(v); tab = v === 'red' ? (VT[tab] ? 'ideas' : tab) : v; home(); });
 
 function filtrar() {
   const on = id => $(id).checked;
-  tiempo = on('#o-tiempo');
-  N = all.N.filter(n => tiempo ? (n.tipo === 'libro' || (n.tipo === 'tema' && on('#o-temas')))
-                               : (on('#o-temas') || n.tipo !== 'tema') && (on('#o-polos') || n.tipo !== 'polo'));
+  all.N.forEach(n => n.r = vista === 'personas' && n.tipo === 'persona' ? n.rp : n.r0);
+  if (vista === 'tiempo') { N = all.N.filter(n => n.tipo === 'libro' || n.tipo === 'tema'); E = []; layoutT(); return; }
+  N = vista === 'personas' ? all.N.filter(n => n.tipo === 'persona' && n.rep_n >= 2)
+    : all.N.filter(n => (on('#o-temas') || n.tipo !== 'tema') && (on('#o-polos') || n.tipo !== 'polo'));
   const vis = new Set(N);
-  E = all.E.filter(e => vis.has(e.s) && vis.has(e.t) && (on('#o-comp') || e.k !== 'comparten')
-                     && (on('#o-men') || e.k !== 'nombra') && (on('#o-infl') || e.k !== 'influencia') && (on('#o-misma') || e.k !== 'misma idea'));
-  tiempo = on('#o-tiempo');
+  E = all.E.filter(e => vis.has(e.s) && vis.has(e.t) && (vista === 'personas'
+    ? e.k === 'influencia' || (e.k === 'misma idea' && e.n >= 10)
+    : e.k !== 'misma idea' && (on('#o-comp') || e.k !== 'comparten') && (on('#o-men') || e.k !== 'nombra') && (on('#o-infl') || e.k !== 'influencia')));
   alpha = Math.max(alpha, 0.5);
 }
-['#o-temas', '#o-comp', '#o-men', '#o-polos', '#o-infl', '#o-misma'].forEach(s => $(s).onchange = filtrar);
-const encuadrar = () => { fitted = false; setTimeout(() => { if (!fitted) fit(); }, 3500); };  // cuando el grafo ya se ha asentado
-$('#o-tiempo').onchange = () => { filtrar(); alpha = 1; encuadrar(); };
-let tiempo = false;
-const Y0 = 1949, Y1 = 2019, XT = y => (y - (Y0 + Y1) / 2) * 24;  // año → x en el modo línea del tiempo
+['#o-temas', '#o-comp', '#o-men', '#o-polos', '#o-infl'].forEach(s => $(s).onchange = filtrar);
+const encuadrar = () => { fit(); fitted = false; setTimeout(() => { if (!fitted) fit(); }, 2500); };  // otra vez cuando se asiente
+
+// ---------------- línea del tiempo: una fila por tema, una columna por libro (en coordenadas de pantalla)
+const ANG = 1.0;  // inclinación de los títulos (rad)
+const TRAMOS = [[1946, 1961, 1], [1961, 1988, 0.12], [1988, 2021, 1]];  // 1961-1988 no hay libros: tramo comprimido
+function layoutT() {
+  const B = all.N.filter(n => n.tipo === 'libro' && n.anio).sort((a, b) => a.anio - b.anio || b.estrena - a.estrena);
+  const T = all.N.filter(n => n.tipo === 'tema' && n.crono?.length)
+    .sort((a, b) => a.crono[0][0] - b.crono[0][0] || b.crono.length - a.crono.length);
+  const L = Math.min(270, W * 0.32), x0 = L + 24, x1 = W - 95;  // a la derecha, sitio para los títulos en diagonal
+  const px = (x1 - x0) / TRAMOS.reduce((s, [a, b, f]) => s + (b - a) * f, 0);
+  const X = y => TRAMOS.reduce((x, [a, b, f]) => x + (Math.min(Math.max(y, a), b) - a) * f * px, x0);
+  const gap = 17; let lim = -1e9;
+  B.forEach(b => { b.tx = Math.max(X(b.anio), lim + gap); lim = b.tx; });         // libros del mismo año, uno al lado del otro
+  lim = x1; for (let i = B.length - 1; i >= 0; i--) { B[i].tx = Math.min(B[i].tx, lim); lim = B[i].tx - gap; }
+  const yh = 250, rowH = Math.max(14, Math.min(22, (H - yh - 70) / T.length));
+  B.forEach(b => b.ty = yh);
+  T.forEach((t, i) => { t.ty = yh + 26 + (i + 0.5) * rowH; t.pts = t.crono.map(([, l]) => libroPorNombre(l)).filter(Boolean).sort((a, b) => a.tx - b.tx); t.tx = t.pts[0]?.tx; });
+  TL = { B, T, X, x0, L, yh, rowH, yEnd: yh + 26 + T.length * rowH };
+  view = { x: -W / 2, y: -H / 2, k: 1 }; fitted = true;
+}
+const corta = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+function drawT(focus) {
+  const { B, T, X, x0, L, yh, rowH, yEnd } = TL, font = (w, z) => `${w} ${z}px -apple-system, sans-serif`;
+  const bOn = b => !focus || focus === b || (focus.tipo === 'tema' && focus.pts.includes(b));
+  ctx.lineWidth = 1; ctx.strokeStyle = css('--line'); ctx.fillStyle = css('--muted'); ctx.font = font(400, 11); ctx.textAlign = 'center';
+  for (const y of [1950, 1960, 1990, 2000, 2010, 2020]) {           // eje de años
+    ctx.globalAlpha = 1; ctx.beginPath(); ctx.moveTo(X(y), yh + 14); ctx.lineTo(X(y), yEnd); ctx.stroke(); ctx.fillText(y, X(y), yEnd + 16);
+  }
+  ctx.fillText('≈', (X(1961) + X(1988)) / 2, yEnd + 16);
+  for (const b of B) {                                                // columna de cada libro
+    ctx.globalAlpha = focus === b ? 0.9 : 0.35; ctx.strokeStyle = focus === b ? css('--accent') : css('--line');
+    ctx.beginPath(); ctx.moveTo(b.tx, yh + 8); ctx.lineTo(b.tx, yEnd); ctx.stroke();
+  }
+  T.forEach((t, i) => {
+    const on = !focus || focus === t || (focus.tipo === 'libro' && t.pts.includes(focus));
+    ctx.globalAlpha = on ? 1 : 0.15;
+    if (i % 2 === 0) { ctx.fillStyle = css('--src'); ctx.fillRect(8, t.ty - rowH / 2, TL.B[TL.B.length - 1].tx + 12 - 8, rowH); }
+    ctx.fillStyle = focus === t ? css('--accent') : css('--fg'); ctx.textAlign = 'right'; ctx.font = font(focus === t ? 600 : 400, 12);
+    ctx.fillText(corta(t.nombre, Math.floor(L / 6.4)), x0 - 14, t.ty + 4);
+    const p = t.pts; ctx.strokeStyle = ctx.fillStyle = css('--tema'); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p[0].tx, t.ty); ctx.lineTo(p[p.length - 1].tx, t.ty); ctx.stroke();
+    p.forEach((b, j) => { ctx.beginPath(); ctx.arc(b.tx, t.ty, j ? 3 : 6, 0, 7); ctx.fill(); });
+  });
+  for (const b of B) {                                                // cabecera: libros con el título en diagonal
+    ctx.globalAlpha = bOn(b) ? 1 : 0.2; ctx.fillStyle = css('--libro');
+    ctx.beginPath(); ctx.arc(b.tx, yh, focus === b || b === sel ? 7 : 5, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(b.tx + 3, yh - 9); ctx.rotate(-ANG);
+    ctx.fillStyle = focus === b ? css('--accent') : css('--fg'); ctx.textAlign = 'left'; ctx.font = font(focus === b ? 600 : 400, 11);
+    ctx.fillText(`${b.anio} · ${corta(b.nombre, 30)}`, 0, 0); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+function hitT(x, y) {
+  const { B, T, rowH, yh } = TL, c = Math.cos(ANG), sn = Math.sin(ANG);
+  const b = B.find(b => { const dx = x - b.tx - 3, dy = y - yh + 9, u = c * dx - sn * dy, v = sn * dx + c * dy;
+    return Math.hypot(x - b.tx, y - yh) < 9 || (u > -2 && u < 190 && v > -11 && v < 3); });
+  return b || T.find(t => Math.abs(y - t.ty) < rowH / 2 && x < t.pts[t.pts.length - 1].tx + 8);
+}
 
 function tick() {
+  if (vista === 'tiempo') return;
   for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {  // todos se repelen un poco
     const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
-    const min = a.r + b.r + (tiempo ? 10 : 26), f = (tiempo ? 900 : 5200) / d2 + (d2 < min * min ? 0.6 : 0), d = Math.sqrt(d2);
+    const P = vista === 'personas', min = a.r + b.r + (P ? 110 : 26), f = (P ? 45000 : 5200) / d2 + (d2 < min * min ? 0.6 : 0), d = Math.sqrt(d2);
     dx /= d; dy /= d; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
   }
   for (const e of E) {  // muelles: más corto y más fuerte cuanto más peso; peso negativo = se repelen
@@ -140,8 +221,6 @@ function tick() {
   }
   for (const n of N) {
     n.vx -= n.x * 0.003; n.vy -= n.y * 0.003;
-    const yr = !tiempo ? 0 : n.tipo === 'libro' ? n.anio : n.tipo === 'tema' && n.crono?.length ? n.crono[0][0] : 0;
-    if (yr) { n.x = XT(yr); n.vx = 0; n.vy += ((n.tipo === 'libro' ? -160 : 160) - n.y) * 0.02; }  // fijo en su año (el tema, en el de su primera aparición): solo se mueve en vertical
     if (n === drag) continue;
     n.x += n.vx * alpha; n.y += n.vy * alpha; n.vx *= 0.6; n.vy *= 0.6;
   }
@@ -149,13 +228,12 @@ function tick() {
   ticks++;
 }
 function fit() {  // encuadra todo el grafo
-  fitted = true;
+  fitted = true; if (vista === 'tiempo') return;
   const xs = N.map(n => n.x), ys = N.map(n => n.y);
   const q = (v, f) => { const o = [...v].sort((a, b) => a - b); return o[Math.round(f * (o.length - 1))]; };  // sin los nodos sueltos
   const [x0, x1, y0, y1] = [q(xs, .03), q(xs, .97), q(ys, .03), q(ys, .97)];
-  const pad = tiempo ? 320 : 120, yb = tiempo ? 110 : 0;  // en el tiempo: sitio para etiquetas y eje de años
-  view.k = Math.min(1.4, 0.9 * Math.min(W / (x1 - x0 + pad), (H - 60) / (y1 - y0 + 120 + yb)));
-  view.x = -(x0 + x1) / 2 * view.k + (tiempo ? 40 : 0); view.y = -(y0 + y1 + yb) / 2 * view.k + 20;
+  view.k = Math.min(1.4, 0.9 * Math.min(W / (x1 - x0 + 120), (H - 60) / (y1 - y0 + 120)));
+  view.x = -(x0 + x1) / 2 * view.k; view.y = -(y0 + y1) / 2 * view.k + 20;
 }
 
 function neigh(n) { const s = new Set(); E.forEach(e => { if (e.s === n) s.add(e.t); if (e.t === n) s.add(e.s); }); return s; }
@@ -163,12 +241,16 @@ function draw() {
   ctx.clearRect(0, 0, W, H);
   ctx.save(); ctx.translate(W / 2 + view.x, H / 2 + view.y); ctx.scale(view.k, view.k);
   const focus = sel || hover, nb = focus ? neigh(focus) : null;
+  if (vista === 'tiempo') { drawT(focus && N.includes(focus) ? focus : null); ctx.restore(); return; }
   for (const e of E) {
     const on = focus && (e.s === focus || e.t === focus);
     if (focus && !on && e.k === 'tema') continue;
     const infl = e.k === 'influencia';
-    if (e.k === 'misma idea') { ctx.setLineDash([2 / view.k, 4 / view.k]); ctx.strokeStyle = css('--persona'); ctx.globalAlpha = focus && !on ? 0.15 : 0.7;
-      ctx.lineWidth = (1 + e.w * 4) / view.k; ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke(); continue; }
+    if (e.k === 'misma idea') { ctx.strokeStyle = css('--persona'); ctx.globalAlpha = focus && !on ? 0.1 : 0.45;
+      ctx.lineWidth = e.n / 4 / view.k; ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke();
+      if (e.n >= 15 || on) { ctx.globalAlpha = focus && !on ? 0.15 : 1; ctx.fillStyle = css('--fg'); ctx.textAlign = 'center';
+        ctx.font = `600 ${11 / view.k}px -apple-system, sans-serif`; ctx.fillText(e.n, (e.s.x + e.t.x) / 2, (e.s.y + e.t.y) / 2 - 3 / view.k); }
+      continue; }
     ctx.setLineDash(e.w < 0 ? [8 / view.k, 6 / view.k] : infl && e.fuente !== 'usuario' ? [5 / view.k, 4 / view.k] : []);
     ctx.strokeStyle = e.w < 0 ? css('--polo') : infl ? css('--infl') : on ? css('--accent') : css('--edge');
     ctx.globalAlpha = focus && !on ? 0.2 : e.k === 'tema' ? 0.5 : infl ? 0.85 : 1;
@@ -182,14 +264,6 @@ function draw() {
   }
   ctx.setLineDash([]);
   ctx.textAlign = 'center';
-  if (tiempo) {
-    const yb = Math.max(...N.map(n => n.y)) + 70;
-    ctx.globalAlpha = 1; ctx.strokeStyle = css('--line'); ctx.fillStyle = css('--muted'); ctx.lineWidth = 1 / view.k;
-    ctx.font = `${12 / view.k}px -apple-system, sans-serif`;
-    for (let y = 1950; y <= 2020; y += 10) {
-      ctx.beginPath(); ctx.moveTo(XT(y), -2000); ctx.lineTo(XT(y), yb); ctx.stroke(); ctx.fillText(y, XT(y), yb + 16 / view.k);
-    }
-  }
   for (const n of N) {
     const dim = focus && n !== focus && !nb.has(n);
     ctx.globalAlpha = dim ? 0.18 : 1;
@@ -197,12 +271,12 @@ function draw() {
     ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
     if (n === sel) { ctx.strokeStyle = css('--fg'); ctx.lineWidth = 2.5 / view.k; ctx.stroke(); }
     if (n.tipo === 'tema' && !focus && view.k < 1.2) continue;  // los temas, sin nombre salvo al acercarse
-    if (n.tipo === 'libro' && !(focus && (n === focus || nb.has(n))) && view.k < (tiempo ? 0.4 : 0.95)) continue;
+    if (n.tipo === 'libro' && !(focus && (n === focus || nb.has(n))) && view.k < 0.95) continue;
     ctx.fillStyle = css('--fg');
-    const big = n.tipo === 'persona' && n.masa >= 8;
+    const big = n.tipo === 'persona' && (vista === 'personas' ? n.rep_n >= 40 : n.masa >= 8);
     ctx.font = `${big ? 600 : 400} ${(n.tipo === 'persona' || n.tipo === 'polo' ? 13 + (big ? 2 : 0) : 11) / view.k}px -apple-system, sans-serif`;
     let t = n.nombre.length > 38 ? n.nombre.slice(0, 36) + '…' : n.nombre;
-    if (tiempo && n.tipo === 'libro' && n.anio) t = n.anio + ' · ' + t;
+    if (vista === 'personas') t += ' · ' + n.rep_n;
     ctx.fillText(t, n.x, n.y + n.r + 12 / view.k);
   }
   ctx.restore(); ctx.globalAlpha = 1;
@@ -212,11 +286,13 @@ function loop() { tick(); draw(); requestAnimationFrame(loop); }
 const world = (cx, cy) => { const r = cv.getBoundingClientRect();
   return [(cx - r.left - W / 2 - view.x) / view.k, (cy - r.top - H / 2 - view.y) / view.k]; };
 const hit = (cx, cy) => { const [x, y] = world(cx, cy);
+  if (vista === 'tiempo') return hitT(x, y);
   return N.find(n => Math.hypot(n.x - x, n.y - y) < n.r + 4); };
 let drag = null, pan = null, moved = false;
 cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); moved = false;
   drag = hit(e.clientX, e.clientY); if (!drag) pan = [e.clientX - view.x, e.clientY - view.y]; };
 cv.onpointermove = e => {
+  if (drag && vista === 'tiempo') { pan = [e.clientX - view.x, e.clientY - view.y]; drag = null; }
   if (drag) { [drag.x, drag.y] = world(e.clientX, e.clientY); drag.vx = drag.vy = 0; moved = true; alpha = Math.max(alpha, 0.3); }
   else if (pan) { view.x = e.clientX - pan[0]; view.y = e.clientY - pan[1]; moved = true; }
   else { const h = hit(e.clientX, e.clientY); if (h !== hover) hover = h; cv.style.cursor = h ? 'pointer' : 'grab'; }
@@ -258,7 +334,7 @@ function home() {
     .map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div id="tabc"></div>
   <p class="muted" style="margin-top:24px">Generado el ${esc(G.fecha)} · Las frases son resúmenes de un modelo, no citas.</p>`;
   $('#side').innerHTML = h;
-  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; home(); });
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; const v = VT[tab] || 'red'; if (v !== vista) setVista(v); home(); });
   $('#tabc').innerHTML = tabla(tab); bind();
 }
 function tabla(t) {
@@ -274,8 +350,7 @@ function tabla(t) {
     const mx = Math.max(...B.map(b => b.estrena));
     return `<p class="muted">Cada libro en el año de su primera edición. <b>Estrena</b>: ideas que aparecen por primera vez en ese libro
       y luego repiten otros. <b>Ya dicho</b>: parte de sus ideas que ya estaba en un libro anterior.
-      Activa «línea del tiempo» arriba para ver el grafo por años: cada libro en su año y cada tema (verde) en el año en que
-      aparece por primera vez, unido a los libros que lo repiten después.</p>
+      En el grafo, cada fila es un tema: empieza en el libro donde aparece por primera vez y sigue por los que lo repiten.</p>
       <table><tr><th>Año</th><th>Libro</th><th class="n">estrena</th><th class="n">ya dicho</th></tr>
       ${B.map(b => `<tr class="click" data-id="${esc(b.id)}"><td class="n" style="text-align:left;width:44px">${b.anio}</td><td>${esc(b.nombre)}
         <div class="bar" style="width:${100 * b.estrena / mx}%"></div></td><td class="n">${b.estrena}</td><td class="n">${b.ya_antes_pct} %</td></tr>`).join('')}</table>
@@ -321,7 +396,7 @@ function bind() {
 }
 
 function open(n, center) {
-  sel = n; history.replaceState(null, '', '#' + encodeURIComponent(n.id)); if (center) { view.x = -n.x * view.k; view.y = -n.y * view.k; fitted = true; }
+  sel = n; history.replaceState(null, '', '#' + encodeURIComponent(n.id)); if (center && vista !== 'tiempo') { view.x = -n.x * view.k; view.y = -n.y * view.k; fitted = true; }
   let h = `<span class="back">← Volver</span><h2>${esc(n.titulo || n.nombre)}</h2>`;
   if (n.tipo === 'libro') {
     const p = n.postura || {};
