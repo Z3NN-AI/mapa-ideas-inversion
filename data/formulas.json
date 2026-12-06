@@ -3,18 +3,53 @@
 "nombre": "Cálculo del valor presente mediante el descuento de flujos",
 "libros_n": 8,
 "fuentes": 6,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+1997,
+"Buffettología"
+],
+[
+1999,
+"La mejor inversión"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
 "libros": {
+"Guía para invertir a largo plazo": [
+"El factor determinante del valor de las acciones son los flujos de caja futuros esperados (dividendos)"
+],
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
+"Cálculo simplificado de valor intrínseco: Estimación de los ingresos futuros multiplicada por un factor de capitalización (basado en estabilidad, activos y dividendos).",
+"Valoración por descuento de beneficios: Se calcula el valor presente descontando los beneficios futuros del accionista a una tasa (ej. 10% o la tasa de bonos del Tesoro) para determinar el valor intrínseco.",
+"Cálculo de valor intrínseco (proyección conservadora): Proyectar crecimiento del beneficio por un periodo determinado, aplicar un crecimiento residual menor y descontar los beneficios usando una tasa de descuento prudente (ej. 10%) para hallar el valor actual."
+],
 "Buffettología": [
 "El mercado tiende a alinear el precio de las acciones con el aumento del valor intrínseco derivado del crecimiento de los beneficios por acción.",
 "El valor intrínseco es la suma de los beneficios futuros descontados al valor presente (usando obligaciones del Estado como tasa de descuento)."
-],
-"El pequeño libro de la valoración de empresas": [
-"Valor Presente (VP): $VP = \\frac{CF}{(1+r)^n}$",
-"Valor de una perpetuidad: $VP = \\frac{CF}{r}$",
-"Perpetuidad creciente (Modelo de Gordon): $VP = \\frac{CF_{próximo}}{r - g}$"
-],
-"Guía para invertir a largo plazo": [
-"El factor determinante del valor de las acciones son los flujos de caja futuros esperados (dividendos)"
 ],
 "La mejor inversión": [
 "Fórmula de Valor Presente/Futuro: $PV = FV / (1 + r)^n$",
@@ -25,16 +60,16 @@
 "Valor actual de un flujo futuro: $CF_n / (1 + R)^n$",
 "Valor de perpetuidad: $CF_{10} \\times (1 + g) / (R - g)$"
 ],
-"Los dividendos aún no mienten": [
-"El valor de una acción se determina por sus dividendos (no por beneficios ni ganancias de capital)."
-],
 "Warren Buffett y la interpretación de estados financieros": [
 "Valor intrínseco proyectado = (Beneficio futuro esperado / Tipo de descuento) * Relación precio/beneficios actual"
 ],
-"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
-"Cálculo simplificado de valor intrínseco: Estimación de los ingresos futuros multiplicada por un factor de capitalización (basado en estabilidad, activos y dividendos).",
-"Valoración por descuento de beneficios: Se calcula el valor presente descontando los beneficios futuros del accionista a una tasa (ej. 10% o la tasa de bonos del Tesoro) para determinar el valor intrínseco.",
-"Cálculo de valor intrínseco (proyección conservadora): Proyectar crecimiento del beneficio por un periodo determinado, aplicar un crecimiento residual menor y descontar los beneficios usando una tasa de descuento prudente (ej. 10%) para hallar el valor actual."
+"Los dividendos aún no mienten": [
+"El valor de una acción se determina por sus dividendos (no por beneficios ni ganancias de capital)."
+],
+"El pequeño libro de la valoración de empresas": [
+"Valor Presente (VP): $VP = \\frac{CF}{(1+r)^n}$",
+"Valor de una perpetuidad: $VP = \\frac{CF}{r}$",
+"Perpetuidad creciente (Modelo de Gordon): $VP = \\frac{CF_{próximo}}{r - g}$"
 ]
 }
 },
@@ -42,19 +77,54 @@
 "nombre": "Comprar activos con descuento respecto a su valor real",
 "libros_n": 8,
 "fuentes": 7,
-"libros": {
-"Buffettología": [
-"Método de selección cuantitativa (Graham): Comprar acciones a un precio inferior al capital humano o valor neto del activo corriente, deduciendo el pasivo."
+"crono": [
+[
+1949,
+"El inversor inteligente"
 ],
+[
+1991,
+"Margen de seguridad"
+],
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+1997,
+"Buffettología"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+],
+[
+2012,
+"La ecuación del éxito"
+],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
+"libros": {
 "El inversor inteligente": [
 "El criterio de selección fundamental"
 ],
-"Invirtiendo a largo plazo": [
-"El *value investing* consiste en estimar la capacidad de generación de beneficios futuros y pagar un precio razonable por ellos.",
-"Criterio de selección"
+"Margen de seguridad": [
+"Margen de seguridad: comprar con descuentos considerables sobre el valor subyacente."
 ],
-"La ecuación del éxito": [
-"El margen de seguridad"
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
+"Método de selección de Graham 1: Comprar una empresa por menos de dos tercios del valor de sus activos netos.",
+"**Criterio de compra:** Comprar solo cuando el precio tiene un descuento significativo sobre su valor determinado."
+],
+"Buffettología": [
+"Método de selección cuantitativa (Graham): Comprar acciones a un precio inferior al capital humano o valor neto del activo corriente, deduciendo el pasivo."
 ],
 "Las cinco reglas para invertir en acciones con éxito": [
 "Margen de seguridad para compra en bienes de consumo"
@@ -63,12 +133,12 @@
 "El objetivo del *value investing*: Comprar cuando el precio es inferior al valor intrínseco.",
 "Criterio de compra oportunista: Comprar solo cuando el precio es una ganga y la motivación del vendedor sea forzosa."
 ],
-"Margen de seguridad": [
-"Margen de seguridad: comprar con descuentos considerables sobre el valor subyacente."
+"La ecuación del éxito": [
+"El margen de seguridad"
 ],
-"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
-"Método de selección de Graham 1: Comprar una empresa por menos de dos tercios del valor de sus activos netos.",
-"**Criterio de compra:** Comprar solo cuando el precio tiene un descuento significativo sobre su valor determinado."
+"Invirtiendo a largo plazo": [
+"El *value investing* consiste en estimar la capacidad de generación de beneficios futuros y pagar un precio razonable por ellos.",
+"Criterio de selección"
 ]
 }
 },
@@ -76,32 +146,63 @@
 "nombre": "Margen de seguridad",
 "libros_n": 7,
 "fuentes": 7,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1991,
+"Margen de seguridad"
+],
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2005,
+"El pequeño libro que aún vence al mercado"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "El margen de seguridad: no pagar nunca un precio excesivo para minimizar la probabilidad de error.",
 "Margen de seguridad: Diferencia sustancial entre el valor real (o activos tangibles) y el precio pagado para asegurar la inversión."
 ],
-"El pequeño libro que aún vence al mercado": [
-"Comprar acciones solo cuando el precio es muy inferior al valor estimado por el inversor, requiriendo siempre un margen de seguridad."
-],
-"Las cinco reglas para invertir en acciones con éxito": [
-"Margen de seguridad: La diferencia entre la estimación del valor de las acciones y el precio al que cotizan."
-],
-"Lo más importante para invertir con sentido común": [
-"El margen de error es la máxima fuente de seguridad: un precio significativamente bajo respecto al valor reduce drásticamente el riesgo de pérdida."
-],
 "Margen de seguridad": [
 "El margen de seguridad depende directamente del precio pagado: es grande a un precio bajo, pequeño a uno más alto e inexistente si el precio es demasiado elevado.",
 "El margen de seguridad aumenta cuanto mayor sea la infravaloración del activo respecto a su valor subyacente."
-],
-"Poor Charlie's Almanack": [
-"El margen de seguridad se calcula comparando el precio con el valor para un propietario privado"
 ],
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "El margen de seguridad en acciones: Existe cuando el precio de mercado es inferior al valor intrínseco del activo.",
 "El margen de seguridad: adquirir valores cuando el precio de mercado es mucho menor que el valor del negocio subyacente.",
 "Margen de seguridad: Diferencia entre el precio de mercado y el valor intrínseco calculado.",
 "Margen de seguridad: Diferencia entre el precio de mercado y el valor intrínseco calculado mediante proyecciones conservadoras."
+],
+"Las cinco reglas para invertir en acciones con éxito": [
+"Margen de seguridad: La diferencia entre la estimación del valor de las acciones y el precio al que cotizan."
+],
+"El pequeño libro que aún vence al mercado": [
+"Comprar acciones solo cuando el precio es muy inferior al valor estimado por el inversor, requiriendo siempre un margen de seguridad."
+],
+"Poor Charlie's Almanack": [
+"El margen de seguridad se calcula comparando el precio con el valor para un propietario privado"
+],
+"Lo más importante para invertir con sentido común": [
+"El margen de error es la máxima fuente de seguridad: un precio significativamente bajo respecto al valor reduce drásticamente el riesgo de pérdida."
 ]
 }
 },
@@ -109,18 +210,41 @@
 "nombre": "Criterio de venta basado en el valor o las perspectivas del activo",
 "libros_n": 5,
 "fuentes": 4,
+"crono": [
+[
+1958,
+"Acciones ordinarias y beneficios extraordinarios"
+],
+[
+1991,
+"Margen de seguridad"
+],
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+1997,
+"Buffettología"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Acciones ordinarias y beneficios extraordinarios": [
 "Regla de oro"
 ],
-"Buffettología": [
-"El criterio de venta de Graham: vender si en un plazo de dos a tres años la acción no alcanza su valor intrínseco."
+"Margen de seguridad": [
+"La regla de venta"
 ],
 "Guía para invertir a largo plazo": [
 "Regla de decisión"
 ],
-"Margen de seguridad": [
-"La regla de venta"
+"Buffettología": [
+"El criterio de venta de Graham: vender si en un plazo de dos a tres años la acción no alcanza su valor intrínseco."
 ],
 "Warren Buffett y la interpretación de estados financieros": [
 "Criterio de Graham: comprar compañías cotizadas a menos del 50% de su efectivo; no pagar más de 10 veces beneficios y vender si suben un 50% en dos años."
@@ -131,21 +255,44 @@
 "nombre": "Inversión en activos productivos con alta rentabilidad y protección contra la inflación",
 "libros_n": 5,
 "fuentes": 4,
-"libros": {
-"Buffettología": [
-"Invertir en empresas con capacidad de producir tasas de rentabilidad elevadas sobre una base pequeña de activo tangible neto para mitigar el coste de reposición ante la inflación."
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
 ],
+[
+1997,
+"Buffettología"
+],
+[
+1999,
+"La mejor inversión"
+],
+[
+2015,
+"Lecciones de las cartas de Warren Buffett"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
+"libros": {
 "Guía para invertir a largo plazo": [
 "El \"impuesto de la inflación\": una tasa de inflación del 3% reduce la rentabilidad anual en 60 puntos básicos; con un 6%, el descenso es de 112 puntos básicos."
+],
+"Buffettología": [
+"Invertir en empresas con capacidad de producir tasas de rentabilidad elevadas sobre una base pequeña de activo tangible neto para mitigar el coste de reposición ante la inflación."
 ],
 "La mejor inversión": [
 "El valor del dinero se reduce a la mitad en una década con una inflación moderada del 4%."
 ],
-"La tesis de los dividendos crecientes": [
-"Un nivel de inflación del 3% consume casi la mitad del poder adquisitivo en solo veinte años."
-],
 "Lecciones de las cartas de Warren Buffett": [
 "Estrategia de inversión: centrarse en activos productivos (empresas, bienes raíces) que generen rendimiento y conserven valor frente a la inflación."
+],
+"La tesis de los dividendos crecientes": [
+"Un nivel de inflación del 3% consume casi la mitad del poder adquisitivo en solo veinte años."
 ]
 }
 },
@@ -153,6 +300,25 @@
 "nombre": "Cálculo de la rentabilidad total",
 "libros_n": 4,
 "fuentes": 4,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Rendimiento por dividendo = (Dividendo anual / Precio de la acción) * 100"
@@ -161,14 +327,14 @@
 "Rentabilidad total = cambios en el valor del capital + intereses o dividendos (reinvertidos automáticamente)",
 "La rentabilidad total del accionista es la suma del rendimiento por dividendos y las ganancias de capital."
 ],
-"La tesis de los dividendos crecientes": [
-"Rentabilidad total = apreciación del precio + ingresos recibidos (dividendos)."
-],
 "Los dividendos aún no mienten": [
 "Rentabilidad Total = Ganancias de Capital + Rentabilidad por dividendo.",
 "Rentabilidad Total Real = Ganancias de Capital + Rentabilidad por dividendo + Crecimiento del Dividendo.",
 "Rentabilidad Total Real = Ganancias de Capital + Rentabilidad por dividendo + Crecimiento del Dividendo",
 "El valor de una acción se determina mediante su rentabilidad por dividendo (yield) en relación con el precio pagado."
+],
+"La tesis de los dividendos crecientes": [
+"Rentabilidad total = apreciación del precio + ingresos recibidos (dividendos)."
 ]
 }
 },
@@ -176,21 +342,40 @@
 "nombre": "Selección de negocios con ventajas competitivas sostenibles.",
 "libros_n": 4,
 "fuentes": 3,
+"crono": [
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+1997,
+"Buffettología"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
-"Buffettología": [
-"Criterio de selección: Identificar empresas con excelente equipo directivo, gran monopolio del consumidor o ambos que puedan sobrevivir a una recesión."
-],
-"La tesis de los dividendos crecientes": [
-"Criterio de selección: Empresas globales, líquidas, bien administradas, fiscalmente eficientes, con poder de fijación de precios y fuerte flujo de caja libre."
-],
-"Poor Charlie's Almanack": [
-"El criterio de selección: Identificar negocios con ventajas competitivas sostenibles a un precio bajo o justo."
-],
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "Criterio de selección de negocios: capacidad constante de generar beneficios tras impuestos (mínimo 10 millones $), buenos rendimientos sobre el capital, poca deuda, negocio sencillo/comprensible y capacidad de autogestión.",
 "El criterio de selección del negocio: 1. Que sea sencillo y comprensible; 2. Que tenga un historial de funcionamiento consistente; 3. Que tenga perspectivas favorables a largo plazo.",
 "Criterio de selección de negocios",
 "Criterio de selección de negocios: Deben ser sencillos, comprensibles y con perspectivas favorables a largo plazo."
+],
+"Buffettología": [
+"Criterio de selección: Identificar empresas con excelente equipo directivo, gran monopolio del consumidor o ambos que puedan sobrevivir a una recesión."
+],
+"Poor Charlie's Almanack": [
+"El criterio de selección: Identificar negocios con ventajas competitivas sostenibles a un precio bajo o justo."
+],
+"La tesis de los dividendos crecientes": [
+"Criterio de selección: Empresas globales, líquidas, bien administradas, fiscalmente eficientes, con poder de fijación de precios y fuerte flujo de caja libre."
 ]
 }
 },
@@ -198,18 +383,37 @@
 "nombre": "Cálculo de la rentabilidad real mediante la deducción del impacto fiscal y de la inflación sobre el rendimiento nominal",
 "libros_n": 4,
 "fuentes": 3,
-"libros": {
-"Buffettología": [
-"Rentabilidad real = (Rentabilidad nominal - Impuestos) - Inflación"
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
 ],
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+1997,
+"Buffettología"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
+"libros": {
 "Guía para invertir a largo plazo": [
 "Rentabilidad real = rentabilidad nominal corregida (deflactada) según el nivel de precios/inflación"
 ],
-"La tesis de los dividendos crecientes": [
-"Rentabilidad real = rentabilidad nominal - impacto de la inflación (Ej: 7% nominal con 2% inflación = 5% real)"
-],
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "Rendimiento real para propietarios = Rentabilidad sobre el capital - (Impuestos + Inflación)"
+],
+"Buffettología": [
+"Rentabilidad real = (Rentabilidad nominal - Impuestos) - Inflación"
+],
+"La tesis de los dividendos crecientes": [
+"Rentabilidad real = rentabilidad nominal - impacto de la inflación (Ej: 7% nominal con 2% inflación = 5% real)"
 ]
 }
 },
@@ -217,17 +421,32 @@
 "nombre": "Cálculo de la rentabilidad por beneficios mediante el inverso del PER (1/PER)",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1991,
+"Margen de seguridad"
+],
+[
+1994,
+"Guía para invertir a largo plazo"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Cálculo aproximado de la capacidad de generación de beneficios por acción: el inverso del PER (1 dividido entre el PER)"
+],
+"Margen de seguridad": [
+"Ratio precio/beneficio (PER): precio de mercado de una acción dividido por los beneficios anuales por acción."
 ],
 "Guía para invertir a largo plazo": [
 "El ratio PER (cotización/beneficios por acción) sirve para identificar niveles de sobrevaloración respecto a su media histórica.",
 "Ratio PER: Cotización de la acción / beneficios por acción.",
 "Relación entre rentabilidad real y PER: Si la rentabilidad real de las acciones es del 5%, un ratio PER de 20 genera dicha rentabilidad (basado en el rendimiento de beneficios)."
-],
-"Margen de seguridad": [
-"Ratio precio/beneficio (PER): precio de mercado de una acción dividido por los beneficios anuales por acción."
 ]
 }
 },
@@ -235,12 +454,27 @@
 "nombre": "Patrimonio neto = Activo - Pasivo",
 "libros_n": 3,
 "fuentes": 3,
-"libros": {
-"Fundamentos de valoración de empresas": [
-"**Patrimonio neto**: Diferencia entre el valor neto contable de los activos y el importe de pasivo exigible."
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
 ],
+[
+2006,
+"Fundamentos de valoración de empresas"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
+"libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Ecuación del balance: Activo – Pasivo = Patrimonio Neto (o Activo = Pasivo + Patrimonio Neto)"
+],
+"Fundamentos de valoración de empresas": [
+"**Patrimonio neto**: Diferencia entre el valor neto contable de los activos y el importe de pasivo exigible."
 ],
 "Warren Buffett y la interpretación de estados financieros": [
 "Patrimonio neto = Dinero que la compañía tiene en el banco (activos) menos lo que debe (pasivos).",
@@ -253,6 +487,21 @@
 "nombre": "Comparación del rendimiento de activos o estrategias específicas frente al índice S&P 500",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+1999,
+"La mejor inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "El declive promedio de las acciones preferentes no convertibles de peor calidad fue del 17%, frente al 11,3% del índice S&P"
@@ -270,6 +519,21 @@
 "nombre": "Composición del rendimiento total de la inversión",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1999,
+"La mejor inversión"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "El rendimiento por dividendos puede generar retornos positivos incluso en periodos de estancamiento del precio",
@@ -287,16 +551,31 @@
 "nombre": "Definición de inversión basada en análisis, seguridad del capital y rendimiento adecuado",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Definición de inversión: Análisis exhaustivo + seguridad del principal + rendimiento adecuado.",
 "Definición de inversión"
 ],
-"Los cuatro pilares de la inversión": [
-"Definición de inversión (Graham)"
-],
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "Definición de inversión"
+],
+"Los cuatro pilares de la inversión": [
+"Definición de inversión (Graham)"
 ]
 }
 },
@@ -304,16 +583,31 @@
 "nombre": "Diversificación mínima recomendada de valores",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1999,
+"La mejor inversión"
+],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Diversificación mínima recomendada: Poseer acciones de entre 10 y 30 empresas, asegurando no estar excesivamente expuesto a un único sector."
 ],
+"La mejor inversión": [
+"Diversificación mínima recomendada: entre 15 y 20 valores para cumplir objetivos de la estrategia, aunque el autor sugiere 30-40 para reducir volatilidad."
+],
 "Invirtiendo a largo plazo": [
 "Diversificación mínima: 5-6 valores como mínimo imprescindible; máximo razonable entre 15 y 25.",
 "Diversificación mínima: Al menos 10 valores para una diversificación razonable; 20-30 si se gestiona para terceros."
-],
-"La mejor inversión": [
-"Diversificación mínima recomendada: entre 15 y 20 valores para cumplir objetivos de la estrategia, aunque el autor sugiere 30-40 para reducir volatilidad."
 ]
 }
 },
@@ -321,16 +615,31 @@
 "nombre": "El éxito se basa en la combinación de principios con ejecución rigurosa",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1958,
+"Acciones ordinarias y beneficios extraordinarios"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
 "libros": {
 "Acciones ordinarias y beneficios extraordinarios": [
 "Los principios del éxito son integridad, ingenio y trabajar duro (dos Íes y una D)"
 ],
+"Poor Charlie's Almanack": [
+"La regla de las dos partes para el éxito: (1) tomar una idea simple y básica y (2) tomarla muy en serio."
+],
 "Lo más importante para invertir con sentido común": [
 "El éxito depende de la ejecución",
 "El éxito se basa en: convicción sobre el valor intrínseco, actuar ante desviaciones de precio, conocimiento de ciclos, comprensión psicológica y apoyo en colegas con la misma filosofía."
-],
-"Poor Charlie's Almanack": [
-"La regla de las dos partes para el éxito: (1) tomar una idea simple y básica y (2) tomarla muy en serio."
 ]
 }
 },
@@ -338,15 +647,30 @@
 "nombre": "Cálculo del valor esperado (rentabilidad × probabilidad)",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "La pregunta fundamental del inversor: ¿Qué probabilidad hay de que la historia se haga realidad? y ¿A cuánto podrían venderse las acciones si se cumple?"
 ],
-"La tesis de los dividendos crecientes": [
-"El inversor debe centrarse en dos preguntas: «¿Es seguro este dividendo? y ¿crecerá?»"
-],
 "Lo más importante para invertir con sentido común": [
 "El resultado esperado se calcula ponderando la rentabilidad de cada escenario por su probabilidad de ocurrencia."
+],
+"La tesis de los dividendos crecientes": [
+"El inversor debe centrarse en dos preguntas: «¿Es seguro este dividendo? y ¿crecerá?»"
 ]
 }
 },
@@ -354,6 +678,21 @@
 "nombre": "Límite de ratio deuda/capital",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "Ratio deuda/capital: No debería ser superior al 50% (la deuda no debe superar al capital)."
@@ -370,15 +709,30 @@
 "nombre": "Modelo de crecimiento de Gordon para la valoración de acciones: $P = d / (r - g)$",
 "libros_n": 3,
 "fuentes": 3,
-"libros": {
-"Fundamentos de valoración de empresas": [
-"Modelo de crecimiento de Gordon (valor intrínseco): $V = \\frac{d \\times B}{k - r_b}$"
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
 ],
+[
+2002,
+"Los cuatro pilares de la inversión"
+],
+[
+2006,
+"Fundamentos de valoración de empresas"
+]
+],
+"atribuida": [],
+"libros": {
 "Guía para invertir a largo plazo": [
 "Modelo de Gordon: $P = d / (r - g)$ — donde $d$ es el dividendo, $g$ la tasa de crecimiento y $r$ la tasa de descuento (tasa sin riesgo + inflación + prima de riesgo)."
 ],
 "Los cuatro pilares de la inversión": [
 "Ecuación de Gordon: $DR = \\text{Rendimiento de la acción} + \\text{Crecimiento de dividendos}$"
+],
+"Fundamentos de valoración de empresas": [
+"Modelo de crecimiento de Gordon (valor intrínseco): $V = \\frac{d \\times B}{k - r_b}$"
 ]
 }
 },
@@ -386,15 +740,30 @@
 "nombre": "Rentabilidad real histórica de diferentes clases de activos",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
 "libros": {
 "Guía para invertir a largo plazo": [
 "Rentabilidad real histórica media (1802-2012): Acciones 6,6%; Bonos gobierno largo plazo 3,6%; Bonos corto plazo 2,7%; Oro 0,7%; Dólar -1,4%."
 ],
-"Invirtiendo a largo plazo": [
-"Rentabilidad histórica real (según Siegel): Acciones EE. UU. 6,6% anualizado; Bonos del Estado 3,6%; Oro 0,7%."
-],
 "Los cuatro pilares de la inversión": [
 "Rentabilidad real histórica (1901-2000): Acciones 6%, Bonos 1%, Pagarés 0%."
+],
+"Invirtiendo a largo plazo": [
+"Rentabilidad histórica real (según Siegel): Acciones EE. UU. 6,6% anualizado; Bonos del Estado 3,6%; Oro 0,7%."
 ]
 }
 },
@@ -402,15 +771,30 @@
 "nombre": "Retorno sobre el capital invertido (ROIC): Beneficio operativo neto / Capital invertido",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Fórmula de Rendimiento sobre el Capital Invertido (ROIC): «ROIC = Beneficios del propietario / Capital invertido»"
 ],
-"El pequeño libro de la valoración de empresas": [
-"Retorno sobre el capital invertido (ROIC): $ROIC = \\frac{\\text{Resultado operativo después de impuestos}}{\\text{Capital invertido}}$"
-],
 "Las cinco reglas para invertir en acciones con éxito": [
 "**ROIC (Retorno sobre el capital invertido):** $\\text{NOPAT} / \\text{Capital Invertido}$ (donde NOPAT es el beneficio operativo tras impuestos pero antes de intereses)."
+],
+"El pequeño libro de la valoración de empresas": [
+"Retorno sobre el capital invertido (ROIC): $ROIC = \\frac{\\text{Resultado operativo después de impuestos}}{\\text{Capital invertido}}$"
 ]
 }
 },
@@ -418,15 +802,30 @@
 "nombre": "Selección de acciones de alta calidad con dividendos crecientes y sostenibles",
 "libros_n": 3,
 "fuentes": 3,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "Criterios para la selección: 1) alta calidad, 2) alta rentabilidad por dividendo actual, y 3) dividendos crecientes."
 ],
-"La tesis de los dividendos crecientes": [
-"Criterios de selección: 1. Rentabilidad por dividendo actual superior al S&P 500; 2. Historial de crecimiento de dividendos (mínimo 5% anual en los últimos cinco años); 3. Análisis de estabilidad del dividendo (payout, balance, beneficios) y flujo de caja libre; 4. Análisis cualitativo (negocio, gestión, gobernanza)."
-],
 "Los dividendos aún no mienten": [
 "Criterio de selección de calidad"
+],
+"La tesis de los dividendos crecientes": [
+"Criterios de selección: 1. Rentabilidad por dividendo actual superior al S&P 500; 2. Historial de crecimiento de dividendos (mínimo 5% anual en los últimos cinco años); 3. Análisis de estabilidad del dividendo (payout, balance, beneficios) y flujo de caja libre; 4. Análisis cualitativo (negocio, gestión, gobernanza)."
 ]
 }
 },
@@ -434,6 +833,17 @@
 "nombre": "El uso de un entramado o enrejado multidisciplinario de modelos mentales para comprender la realidad y tomar decisiones.",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Charlie Munger: The Art of Stock Picking"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+]
+],
+"atribuida": [],
 "libros": {
 "Charlie Munger: The Art of Stock Picking": [
 "El modelo de pensamiento efectivo: Un \"entramado de modelos\" (latticework of models) que incluya matemáticas, psicología y otras disciplinas para evitar sesgos."
@@ -449,14 +859,25 @@
 "nombre": "Flujo de caja libre (FCFF) = Flujo de caja operativo - Inversiones de capital",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"El pequeño libro de la valoración de empresas": [
-"**Flujo de caja libre para la empresa (FCFF)** = Resultado operativo después de impuestos – (Gasto neto en capital + Cambios no monetarios en capital circulante)"
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
 ],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
+"libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Flujo de caja libre: flujo de caja operativo menos gastos de inversión.",
 "Flujo de caja libre = Flujo de caja operativo - Inversiones de capital.",
 "**Fórmula Flujo de Caja Libre:** Flujo de caja operativo $-$ Inversiones de capital."
+],
+"El pequeño libro de la valoración de empresas": [
+"**Flujo de caja libre para la empresa (FCFF)** = Resultado operativo después de impuestos – (Gasto neto en capital + Cambios no monetarios en capital circulante)"
 ]
 }
 },
@@ -464,6 +885,17 @@
 "nombre": "Criterios de selección y gestión para la inversión en REITs",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "Preferencia por REITs con gran descuento o nichos de especialidad",
@@ -478,6 +910,17 @@
 "nombre": "Cálculo del margen bruto",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Margen bruto = Beneficio bruto / Ingresos (indica la capacidad de fijación de precios)."
@@ -492,6 +935,17 @@
 "nombre": "Estrategia net-net (valor de mercado < activo circulante - pasivo total)",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Para identificar \"netas netas\" (acciones de ocasión): restar el pasivo total del activo circulante para obtener el capital neto de explotación; si la cotización es inferior a este valor, se trata de una oportunidad.",
@@ -506,6 +960,17 @@
 "nombre": "La regla de incluir siempre el motivo o porqué en la comunicación para asegurar su efectividad.",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Charlie Munger: The Art of Stock Picking"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+]
+],
+"atribuida": [],
 "libros": {
 "Charlie Munger: The Art of Stock Picking": [
 "La regla de la comunicación efectiva (Carl Braun): Incluir siempre el \"porqué\" en cada instrucción o directiva."
@@ -520,6 +985,17 @@
 "nombre": "Límite de honorarios para asesores",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Límite de honorarios: si los costes superan el 1% de los activos anuales, es probable que se necesite otro asesor."
@@ -534,6 +1010,17 @@
 "nombre": "Regla del 72 para estimar el tiempo de duplicación",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "La «regla del 72»: a un interés del 10% cualquier cantidad de dinero se duplica en poco más de siete años, mientras que al 7% se duplica en poco más de 10 años.",
@@ -548,6 +1035,17 @@
 "nombre": "Relación inversa entre tipos de interés y valoración/precios",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "Relación precio/beneficio inferior a la media y al inverso del tipo de interés de los bonos."
@@ -562,6 +1060,17 @@
 "nombre": "Rentabilidad sobre el capital propio (Beneficio neto / Fondos propios)",
 "libros_n": 2,
 "fuentes": 1,
+"crono": [
+[
+1997,
+"Buffettología"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Buffettología": [
 "Rentabilidad del capital = Beneficios netos / Capital propio (Activo total - Deudas)"
@@ -576,13 +1085,24 @@
 "nombre": "Valor de las acciones = Valor del negocio - Deuda",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
 "libros": {
+"Las cinco reglas para invertir en acciones con éxito": [
+"Valor de empresa = capitalización bursátil + deuda a largo plazo - efectivo."
+],
 "El pequeño libro de la valoración de empresas": [
 "**Valor de las acciones** = Valor del negocio - Deuda",
 "Valor de las acciones = valor del negocio + activos no incorporados (caja y participaciones cruzadas) - deuda"
-],
-"Las cinco reglas para invertir en acciones con éxito": [
-"Valor de empresa = capitalización bursátil + deuda a largo plazo - efectivo."
 ]
 }
 },
@@ -590,6 +1110,17 @@
 "nombre": "Análisis de la relación entre cuentas a cobrar y ventas para evaluar la calidad del crecimiento o ventaja competitiva",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Crecimiento de cuentas a cobrar: Comparar la tasa de crecimiento de las cuentas a cobrar con la tasa de crecimiento de ventas para evaluar la recaudación."
@@ -603,6 +1134,17 @@
 "nombre": "Beneficio por acción = beneficios netos / número de acciones en circulación",
 "libros_n": 2,
 "fuentes": 1,
+"crono": [
+[
+1997,
+"Buffettología"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Buffettología": [
 "Beneficio por acción"
@@ -616,12 +1158,23 @@
 "nombre": "Clasificación de los errores en la inversión",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Lo más importante para invertir con sentido común": [
-"Clasificación de errores: origen analítico/racional (información incorrecta o mal proceso) y origen psicológico/emocional (avaricia, miedo, ego)."
+"crono": [
+[
+2005,
+"Poor Charlie's Almanack"
 ],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
+"libros": {
 "Poor Charlie's Almanack": [
 "La métrica de error: Distinguir entre el error por acción (comprar mal) y el error por omisión (no hacer nada/chuparse el pulgar)."
+],
+"Lo más importante para invertir con sentido común": [
+"Clasificación de errores: origen analítico/racional (información incorrecta o mal proceso) y origen psicológico/emocional (avaricia, miedo, ego)."
 ]
 }
 },
@@ -629,6 +1182,17 @@
 "nombre": "Comparación del rendimiento histórico de la bolsa frente a otros activos o valoraciones",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "El rendimiento histórico del DJIA (aprox. 8% anual combinando apreciación y dividendos) no es superior a la rentabilidad de las obligaciones en periodos de tipos altos."
@@ -642,6 +1206,17 @@
 "nombre": "Control de impulsos y disciplina emocional en el proceso inversor",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "La inteligencia del inversor se define por la paciencia, la disciplina y el control de las emociones para pensar por uno mismo."
@@ -655,12 +1230,23 @@
 "nombre": "Criterio de validación intelectual",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Poor Charlie's Almanack": [
-"El criterio de validación intelectual: Solo se tiene derecho a una opinión si se pueden exponer los argumentos contrarios mejor que sus defensores."
+"crono": [
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
 ],
+[
+2005,
+"Poor Charlie's Almanack"
+]
+],
+"atribuida": [],
+"libros": {
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "El criterio de validación"
+],
+"Poor Charlie's Almanack": [
+"El criterio de validación intelectual: Solo se tiene derecho a una opinión si se pueden exponer los argumentos contrarios mejor que sus defensores."
 ]
 }
 },
@@ -668,6 +1254,17 @@
 "nombre": "Criterio de valoración basado en múltiplos financieros para determinar el momento de venta o la idoneidad del precio",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1999,
+"La mejor inversión"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "La mejor inversión": [
 "Criterio de valoración: La relación precio/ventas debe ser inferior a 1,5 (idealmente < 1,0)."
@@ -681,6 +1278,17 @@
 "nombre": "Criterios para el aumento de dividendos",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1958,
+"Acciones ordinarias y beneficios extraordinarios"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "Acciones ordinarias y beneficios extraordinarios": [
 "El criterio para aumentar dividendos debe ser la prudencia: solo cuando haya alta probabilidad de mantenerlos y tras asegurar fondos para el crecimiento."
@@ -694,12 +1302,23 @@
 "nombre": "Diferencia de la carga fiscal entre dividendos y otros ingresos",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Buffettología": [
-"Cálculo del impacto fiscal en dividendos: Si una empresa tiene beneficios de 10$ y los reparte, el inversor recibe cerca de 7$ tras impuestos. Si se retienen, la capitalización es total sobre el beneficio bruto."
+"crono": [
+[
+1949,
+"El inversor inteligente"
 ],
+[
+1997,
+"Buffettología"
+]
+],
+"atribuida": [],
+"libros": {
 "El inversor inteligente": [
 "Una sociedad paga aproximadamente 24,50 dólares de impuestos por cada 100 dólares de dividendos (tras la deducción del 70%), frente a los 35 dólares que pagaría por ingresos de intereses."
+],
+"Buffettología": [
+"Cálculo del impacto fiscal en dividendos: Si una empresa tiene beneficios de 10$ y los reparte, el inversor recibe cerca de 7$ tras impuestos. Si se retienen, la capitalización es total sobre el beneficio bruto."
 ]
 }
 },
@@ -707,6 +1326,17 @@
 "nombre": "Diferencia entre inversión y especulación",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1991,
+"Margen de seguridad"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Diferencia entre especulación (comprar esperando que la cotización suba) e inversión (comprar basándose en el valor de la actividad subyacente)."
@@ -720,12 +1350,23 @@
 "nombre": "Diferencia entre precio y valor",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Gems from Warren Buffett": [
-"Diferencia entre precio y valor: «El precio es lo que das, el valor es lo que obtienes»"
+"crono": [
+[
+2005,
+"Poor Charlie's Almanack"
 ],
+[
+2012,
+"Gems from Warren Buffett"
+]
+],
+"atribuida": [],
+"libros": {
 "Poor Charlie's Almanack": [
 "La regla fundamental del valor"
+],
+"Gems from Warren Buffett": [
+"Diferencia entre precio y valor: «El precio es lo que das, el valor es lo que obtienes»"
 ]
 }
 },
@@ -733,6 +1374,17 @@
 "nombre": "El éxito del inversor se basa en la obtención de beneficios",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "La clave del éxito para el inversor son los beneficios."
@@ -746,12 +1398,23 @@
 "nombre": "Estrategias para mitigar el pensamiento grupal en la toma de decisiones",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Invirtiendo a largo plazo": [
-"Para evitar la burbuja de pensamiento grupal en comités"
+"crono": [
+[
+2005,
+"Poor Charlie's Almanack"
 ],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
+"libros": {
 "Poor Charlie's Almanack": [
 "Antídoto contra el pensamiento grupal"
+],
+"Invirtiendo a largo plazo": [
+"Para evitar la burbuja de pensamiento grupal en comités"
 ]
 }
 },
@@ -759,6 +1422,17 @@
 "nombre": "Evaluación de la rentabilidad y el valor generado por los flujos de caja en empresas tecnológicas",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2005,
+"Poor Charlie's Almanack"
+]
+],
+"atribuida": [],
 "libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Criterio de éxito en servicios tecnológicos: Márgenes de flujo de caja libre del 15% o más altos."
@@ -772,6 +1446,17 @@
 "nombre": "Evaluación de la salud financiera mediante liquidez y nivel de deuda",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "La salud financiera se evalúa mediante la ratio de liquidez (activo circulante menos pasivo circulante) y el nivel de deuda frente a la capacidad de generación de caja."
@@ -785,6 +1470,17 @@
 "nombre": "Gestión del vencimiento de la cartera de bonos para controlar el riesgo y optimizar resultados",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Utilizar una cartera «escalonada» con bonos de diferentes bandas de vencimiento para la protección frente al riesgo de tipos."
@@ -798,12 +1494,23 @@
 "nombre": "Inversión en valor mediante el análisis de fundamentales y la compra cuando hay desinterés del mercado",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Invirtiendo a largo plazo": [
-"Estilo de gestión: comprar acciones atractivas cuando el mercado no las quiere, sin preocuparse por la economía general o las bolsas."
+"crono": [
+[
+2015,
+"Lecciones de las cartas de Warren Buffett"
 ],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
+"libros": {
 "Lecciones de las cartas de Warren Buffett": [
 "Criterios para comprar acciones: entender el negocio, buena gestión, capacidad de predecir ganancias futuras, bajo nivel de deuda y precio apropiado/infravalorado."
+],
+"Invirtiendo a largo plazo": [
+"Estilo de gestión: comprar acciones atractivas cuando el mercado no las quiere, sin preocuparse por la economía general o las bolsas."
 ]
 }
 },
@@ -811,6 +1518,17 @@
 "nombre": "La diversificación como herramienta para mitigar el riesgo de selección y eventos improbables",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1991,
+"Margen de seguridad"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "La diversificación es una herramienta de gestión de riesgo: a mayor número de acciones, menor el perjuicio por selección fallida y mayores las probabilidades de incluir ganadoras."
@@ -824,6 +1542,17 @@
 "nombre": "La periodicidad de los ciclos económicos extremos es aproximadamente cada generación o 35 años",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "El ciclo de locura parece tener un intervalo aproximado de 35 años."
@@ -837,6 +1566,17 @@
 "nombre": "La relación entre la liquidez monetaria, los tipos de interés y el nivel de precios",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
 "Guía para invertir a largo plazo": [
 "Relación dinero/precios: La trayectoria del nivel de precios sigue estrechamente la oferta monetaria normalizada."
@@ -850,6 +1590,17 @@
 "nombre": "La rentabilidad de una inversión depende del diferencial entre el precio de compra y su valor final o intrínseco",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1997,
+"Buffettología"
+],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
 "libros": {
 "Buffettología": [
 "La rentabilidad real de la inversión se sitúa entre el rendimiento del capital propio y el precio de venta final."
@@ -863,12 +1614,23 @@
 "nombre": "La valoración de una inversión se determina mediante modelos y elementos financieros estándar",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"El pequeño libro de la valoración de empresas": [
-"La valoración de empresas se basa en tres elementos estándar: los flujos de caja, el crecimiento y el riesgo"
+"crono": [
+[
+1999,
+"La mejor inversión"
 ],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
+"libros": {
 "La mejor inversión": [
 "El valor de una inversión debe evaluarse mediante ratios y modelos empresariales estándar"
+],
+"El pequeño libro de la valoración de empresas": [
+"La valoración de empresas se basa en tres elementos estándar: los flujos de caja, el crecimiento y el riesgo"
 ]
 }
 },
@@ -876,6 +1638,17 @@
 "nombre": "Límite de exposición del capital personal al riesgo laboral",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+1999,
+"La mejor inversión"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Los trabajadores no deben colocar más que un pequeño porcentaje de sus activos en las acciones de la empresa donde son empleados."
@@ -889,6 +1662,17 @@
 "nombre": "Ponderación de los índices por capitalización bursátil",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2019,
+"La tesis de los dividendos crecientes"
+]
+],
+"atribuida": [],
 "libros": {
 "Guía para invertir a largo plazo": [
 "El índice S&P 500 se pondera por valor de mercado, lo que influye en el peso de las grandes corporaciones"
@@ -902,6 +1686,17 @@
 "nombre": "Priorizar la calidad económica del negocio medida por su rentabilidad sobre el capital invertido",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1997,
+"Buffettología"
+],
+[
+2016,
+"Invirtiendo a largo plazo"
+]
+],
+"atribuida": [],
 "libros": {
 "Buffettología": [
 "Inversión empresarial: Priorizar la calidad económica del negocio sobre el simple margen de seguridad del precio."
@@ -915,6 +1710,17 @@
 "nombre": "Probabilidad de que las acciones superen a los bonos según el horizonte temporal",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "Guía para invertir a largo plazo": [
 "Probabilidad de que las acciones superen a los bonos según el horizonte: 10 años (~72-78%), 20 años (~84-95%), 30 años (prácticamente 100%)."
@@ -928,6 +1734,17 @@
 "nombre": "Promedio de coste monetario (Dollar-Cost Averaging): invertir una cantidad fija periódicamente para comprar más unidades cuando el precio baja y menos cuando sube.",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Técnica del promedio de coste monetario: Destinar una cantidad fija de dinero a la inversión en intervalos periódicos, comprando más cuando el mercado cae y menos cuando sube."
@@ -941,12 +1758,23 @@
 "nombre": "Ratio Q de Tobin: valor de mercado / coste de sustitución del capital",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Fundamentos de valoración de empresas": [
-"**Tasa q de Tobin**: $q = \\frac{\\text{Cotización}}{\\text{Coste Activos}}$"
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
 ],
+[
+2006,
+"Fundamentos de valoración de empresas"
+]
+],
+"atribuida": [],
+"libros": {
 "Guía para invertir a largo plazo": [
 "Q de Tobin: Valor de mercado / coste de sustitución del capital (ajustado a la inflación)."
+],
+"Fundamentos de valoración de empresas": [
+"**Tasa q de Tobin**: $q = \\frac{\\text{Cotización}}{\\text{Coste Activos}}$"
 ]
 }
 },
@@ -954,12 +1782,23 @@
 "nombre": "Ratio de cobertura de intereses mínimo para bonos basura",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Los cuatro pilares de la inversión": [
-"Regla de seguridad para bonos basura"
+"crono": [
+[
+1991,
+"Margen de seguridad"
 ],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
+"libros": {
 "Margen de seguridad": [
 "La ratio de cobertura de intereses para bonos basura cayó por debajo de 1,0 (ganancias antes de impuestos menores que gastos por intereses)."
+],
+"Los cuatro pilares de la inversión": [
+"Regla de seguridad para bonos basura"
 ]
 }
 },
@@ -967,12 +1806,23 @@
 "nombre": "Relación entre el rendimiento del activo y su capacidad de generación o retorno esperado.",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Los cuatro pilares de la inversión": [
-"Rentabilidad esperada de bonos de alta categoría $\\approx$ su rendimiento (cupones fijos)."
+"crono": [
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
 ],
+[
+2002,
+"Los cuatro pilares de la inversión"
+]
+],
+"atribuida": [],
+"libros": {
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "Criterio de selección de bonos: buscar rendimientos que se aproximen al rendimiento del negocio y asegurar la ausencia de grandes obstáculos financieros."
+],
+"Los cuatro pilares de la inversión": [
+"Rentabilidad esperada de bonos de alta categoría $\\approx$ su rendimiento (cupones fijos)."
 ]
 }
 },
@@ -980,12 +1830,23 @@
 "nombre": "Rentabilidad esperada = crecimiento de ganancias + rendimiento por dividendo",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"El pequeño libro que aún vence al mercado": [
-"Rentabilidad = ganancia por acción ÷ precio de la acción (ej.: 1,20 $ ÷ 12 $ = 10 %)."
+"crono": [
+[
+2002,
+"Los cuatro pilares de la inversión"
 ],
+[
+2005,
+"El pequeño libro que aún vence al mercado"
+]
+],
+"atribuida": [],
+"libros": {
 "Los cuatro pilares de la inversión": [
 "Rentabilidad esperada de acciones a largo plazo = crecimiento de ganancias por acción + rendimiento por acción."
+],
+"El pequeño libro que aún vence al mercado": [
+"Rentabilidad = ganancia por acción ÷ precio de la acción (ej.: 1,20 $ ÷ 12 $ = 10 %)."
 ]
 }
 },
@@ -993,12 +1854,23 @@
 "nombre": "Reversión a la media",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"La ecuación del éxito": [
-"La reversión a la media es una fuerza poderosa que tiende a igualar los rendimientos de periodos distintos."
+"crono": [
+[
+2002,
+"Los cuatro pilares de la inversión"
 ],
+[
+2012,
+"La ecuación del éxito"
+]
+],
+"atribuida": [],
+"libros": {
 "Los cuatro pilares de la inversión": [
 "Reversión a la media: Los periodos de rendimiento excepcional tienden a ser seguidos por periodos de bajo rendimiento."
+],
+"La ecuación del éxito": [
+"La reversión a la media es una fuerza poderosa que tiende a igualar los rendimientos de periodos distintos."
 ]
 }
 },
@@ -1006,6 +1878,17 @@
 "nombre": "Uso del PER histórico como referencia de valoración",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1994,
+"Guía para invertir a largo plazo"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+]
+],
+"atribuida": [],
 "libros": {
 "Guía para invertir a largo plazo": [
 "Ratio PER histórico de referencia: alrededor de 15."
@@ -1019,6 +1902,17 @@
 "nombre": "Valor contable por acción",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2008,
+"Warren Buffett y la interpretación de estados financieros"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Valor contable por acción = (Valor neto - Partidas inmateriales como fondo de comercio, marcas y otros intangibles) / Número íntegramente diluido de acciones en circulación"
@@ -1032,6 +1926,17 @@
 "nombre": "Verificación de la solvencia del plan de pensiones comparando las obligaciones frente a los activos",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Para evaluar riesgos de pensiones: ¿Es la «aportación neta de pensiones» superior al 5% de los ingresos netos? ¿Es razonable la «rentabilidad a largo plazo de los activos del plan» prevista?"
@@ -1045,6 +1950,17 @@
 "nombre": "definición de empresa en crecimiento",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2011,
+"El pequeño libro de la valoración de empresas"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Definición de empresa en crecimiento (propuesta para distinguir de la mera promesa)"
@@ -1058,6 +1974,17 @@
 "nombre": "identificar empresas de calidad para la inversión",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1958,
+"Acciones ordinarias y beneficios extraordinarios"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "Acciones ordinarias y beneficios extraordinarios": [
 "El método consiste en identificar empresas de gran calidad y mantenerlas a largo plazo para superar los índices de referencia."
@@ -1071,12 +1998,23 @@
 "nombre": "identificar oportunidades de valor mediante la visión diferencial o el sentimiento contrario del mercado",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"Lo más importante para invertir con sentido común": [
-"El criterio de la inversión extraordinaria"
+"crono": [
+[
+1994,
+"Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones"
 ],
+[
+2011,
+"Lo más importante para invertir con sentido común"
+]
+],
+"atribuida": [],
+"libros": {
 "Warren Buffett: estrategias del inversor que convirtió 100 dólares en 14 millones": [
 "El criterio de inversión"
+],
+"Lo más importante para invertir con sentido común": [
+"El criterio de la inversión extraordinaria"
 ]
 }
 },
@@ -1084,6 +2022,17 @@
 "nombre": "límite de concentración de la cartera",
 "libros_n": 2,
 "fuentes": 2,
+"crono": [
+[
+1949,
+"El inversor inteligente"
+],
+[
+2010,
+"Los dividendos aún no mienten"
+]
+],
+"atribuida": [],
 "libros": {
 "El inversor inteligente": [
 "Límite de exposición para selección de acciones"
@@ -1097,12 +2046,23 @@
 "nombre": "periodo mínimo de observación para validar la regularidad",
 "libros_n": 2,
 "fuentes": 2,
-"libros": {
-"El pequeño libro que aún vence al mercado": [
-"Dos años seguidos: solo alcanza la media 1 de cada 6 períodos; un año: 1 de cada 4"
+"crono": [
+[
+2004,
+"Las cinco reglas para invertir en acciones con éxito"
 ],
+[
+2005,
+"El pequeño libro que aún vence al mercado"
+]
+],
+"atribuida": [],
+"libros": {
 "Las cinco reglas para invertir en acciones con éxito": [
 "Período de evaluación: mínimo 5 años, idealmente 10 años para verificar la regularidad."
+],
+"El pequeño libro que aún vence al mercado": [
+"Dos años seguidos: solo alcanza la media 1 de cada 6 períodos; un año: 1 de cada 4"
 ]
 }
 }

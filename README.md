@@ -48,6 +48,20 @@ idea sale en N libros», esos cinco cuentan como **una sola fuente**.
 - Los pares más parecidos son *Buffettología* con el Hagstrom, y los libros de dividendos entre sí (*La mejor inversión*,
   *Los dividendos aún no mienten*, *La tesis de los dividendos crecientes*).
 
+**¿De quién son las ideas de Buffett?** Para cada idea, el modelo leyó su pasaje en el libro y dijo a quién se la
+atribuye el texto. A Buffett le atribuyen 302 ideas en 13 libros. De las 101 que salen en varios libros, otros libros
+atribuyen también a **Graham el 40 %**, a **Fisher el 22 %** y a **Munger el 20 %**. En total, el **61 %** se atribuye
+también a alguno de ellos, y el 39 % solo a Buffett. Con datos sale lo que ya se sabía: Buffett es sobre todo Graham,
+con Fisher y Munger encima.
+
+![¿De quién son? Buffett frente a Graham, Fisher y Munger](img/de_quien_son.png)
+
+**Casi todo ya estaba en Graham.** Si se ordena cada libro por el año de su primera edición, **139 de las 302 ideas
+repetidas (46 %) aparecen por primera vez en *El inversor inteligente***. Lo mismo pasa con 26 de los 35 grandes temas
+(los que salen en 6 o más libros). Fisher (1958) estrena 29; ningún otro libro pasa de 17.
+
+![Línea del tiempo: cada libro en su año y cada tema en el año en que aparece por primera vez](img/linea_tiempo.png)
+
 **Diversificar o concentrar.** No es un solo tema sino dos posturas opuestas. Por eso el mapa las pone como dos polos que
 se repelen, y cada libro tira hacia lo que defiende. Graham pide diversificar (25 frases contra 5). Munger, Fisher y
 Hagstrom piden concentrar (0-5, 1-6, 0-5). En total salen 71 frases a favor de diversificar y 42 a favor de concentrar.
@@ -60,7 +74,14 @@ Hagstrom piden concentrar (0-5, 1-6, 0-5). En total salen 71 frases a favor de d
 - **Flechas rojas:** relaciones entre personas: Graham es maestro de Buffett, Fisher influyó en Buffett, Munger es su
   socio, Weiss creó el método de Kelley Wright… Las líneas discontinuas son propuestas que todavía están **a revisar**.
 - **Ficha de cada libro:** cuántas ideas distintas tiene, cuántas solo están en él, «si ya has leído X, ya conoces el
-  N % de este», y la lista de lo que solo dice ese libro.
+  N % de este», qué ideas estrena (las que salen ahí por primera vez y luego repiten otros), a quién atribuye sus
+  ideas, y la lista de lo que solo dice ese libro.
+- **Ficha de cada persona:** las ideas que le atribuyen los libros y, si es un referente (alguien a quien 3 o más libros
+  atribuyen ideas), cuántas comparte con los demás referentes.
+- **Línea del tiempo:** casilla que ordena el grafo por años. Cada libro va en el año de su primera edición y cada tema
+  en el año en que aparece por primera vez, unido a los libros que lo repiten después.
+- **Enlaces directos:** `#p:Warren Buffett` abre una ficha, `?tab=personas` abre una pestaña y `?tiempo` abre la línea
+  del tiempo.
 
 ![Ficha de un libro](img/ficha_libro.png)
 
@@ -78,7 +99,13 @@ Hagstrom piden concentrar (0-5, 1-6, 0-5). En total salen 71 frases a favor de d
 5. **Grafo** ([`alambique/mapa_grafo.py`](alambique/mapa_grafo.py)): menciones de personas por libro, ideas compartidas
    y postura de cada frase sobre la diversificación. Esta última se clasifica con el modelo *pensando*, porque sin
    pensar se guiaba por la palabra «concentración» y acertaba al revés.
-6. **Exportar** ([`exportar.py`](exportar.py)): de la base local se genera `data/`. En ese paso se quitan las citas
+6. **De quién es cada idea** ([`alambique/atribuir.py`](alambique/atribuir.py)). Cada idea se busca en su libro: si
+   la cita literal aparece, se usa ese pasaje (2.317 casos); si no, el trozo que mejor casa (BM25, 709 casos). Se
+   añade el final del trozo anterior, porque el «como decía Graham…» suele ir justo antes. Con eso, el modelo responde a
+   quién atribuye el texto la idea: a otra persona, al propio autor o a nadie. Fueron 3.026 llamadas, unas 2,5 horas en
+   el Mac mini. Así aparecen personas que el detector de nombres no conocía, como Jason Zweig, John Burr Williams o
+   Kahneman.
+7. **Exportar** ([`exportar.py`](exportar.py)): de la base local se genera `data/`. En ese paso se quitan las citas
    literales largas y se aplican las correcciones a mano.
 
 Los scripts de `alambique/` forman parte de un buscador RAG local
@@ -87,8 +114,12 @@ libros ya indexados. Están aquí para que se vea el método. El mapa no los nec
 
 ## Corregir el mapa a mano
 
-Hay dos CSV que se pueden editar sin volver a pasar el modelo. Después se ejecuta `python3 exportar.py`:
+Estos CSV se pueden editar sin volver a pasar el modelo. Después se ejecuta `python3 exportar.py`:
 
+- [`libros_meta.csv`](libros_meta.csv): título corto, autor, año de la primera edición y de la edición leída, y una
+  nota. Los años salen del copyright de cada libro.
+- [`alias_personas.csv`](alias_personas.csv): respuestas del modelo que hay que traducir a una persona. Por ejemplo,
+  «el padre de Kenneth L. Fisher» es Philip Fisher. Si la segunda columna está vacía, la respuesta se descarta.
 - [`personas.csv`](personas.csv): relaciones entre personas (`origen,destino,relacion,fuente,nota`). La columna
   `fuente` vale `usuario` (línea continua) o `propuesta` (discontinua, «a revisar»).
 - [`temas_fusion.csv`](temas_fusion.csv): temas que el modelo dejó partidos y son el mismo (por ejemplo, «Diferencia
@@ -99,7 +130,7 @@ Hay dos CSV que se pueden editar sin volver a pasar el modelo. Después se ejecu
 | Archivo | Qué es |
 |---|---|
 | `data/grafo.json` | Nodos y aristas del mapa |
-| `data/ideas.json` | Las 302 ideas que salen en 2 o más libros, con lo que dice cada libro |
+| `data/ideas.json` | Las 302 ideas que salen en 2 o más libros: lo que dice cada libro, cronología y a quién se atribuyen |
 | `data/formulas.json` | Lo mismo para reglas, criterios y fórmulas |
 | `data/libros.csv` | Por libro: ideas distintas, cuántas solo están en él y el % repetido |
 | `data/parecidos.csv` | Todos los pares de libros: ideas en común, % de cada uno en el otro y Jaccard |
@@ -114,6 +145,12 @@ Para verlo en local: `python3 -m http.server` y abrir `http://localhost:8000`.
   junta «diversifica» y «no diversifiques de más». No se hicieron más pasadas para no mezclar ideas opuestas. Aun así
   quedan algunos duplicados.
 - Las menciones de personas salen de un detector de entidades: puede saltarse alguna o contar alguna de más.
+- **Atribución:** el modelo solo juzga por el pasaje. Cuando un libro sobre Buffett explica su método sin nombrarlo
+  en ese trozo, la idea queda como del autor (Mary Buffett, Hagstrom…). Por eso a Buffett le atribuyen menos ideas de
+  las que seguramente son suyas.
+- **«Primera vez»** quiere decir entre estos 22 libros. El más antiguo (Graham, 1949) estrena por fuerza todo lo que
+  dice, y no están *Security Analysis* (1934) ni las cartas de Buffett. Además, la edición leída de Graham es la de
+  1973 con comentarios de Jason Zweig (2003); lo que el modelo atribuye a Zweig cuenta como 2003.
 - Son 22 libros concretos, la mayoría ediciones en español. Con otra biblioteca el mapa cambia.
 
 ## Licencia

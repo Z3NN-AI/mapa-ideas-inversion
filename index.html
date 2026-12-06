@@ -48,6 +48,7 @@
   details { background:var(--src); border-radius:10px; padding:8px 11px; margin-bottom:7px; font-size:13px; }
   summary { cursor:pointer; font-weight:600; } summary .muted { font-weight:400; }
   ul { padding-left:18px; margin:6px 0; font-size:13px; } li { margin-bottom:5px; }
+  .crono { font-size:12px; color:var(--muted); margin:4px 0 8px; line-height:1.6; } .crono .first { color:var(--fg); font-weight:600; }
   .back { font-size:13px; cursor:pointer; color:var(--accent); display:inline-block; margin-bottom:10px; }
 </style>
 </head>
@@ -68,6 +69,8 @@
       <label><input type="checkbox" id="o-men" checked>menciones</label>
       <label><input type="checkbox" id="o-infl" checked>influencias</label>
       <label><input type="checkbox" id="o-polos" checked>polos</label>
+      <label><input type="checkbox" id="o-misma">ideas comunes entre personas</label>
+      <label title="Cada libro se coloca en el año de su primera edición"><input type="checkbox" id="o-tiempo"><b>línea del tiempo</b></label>
     </span>
   </div>
 </div>
@@ -99,24 +102,33 @@ Promise.all(['data/grafo.json', 'data/ideas.json', 'data/formulas.json'].map(u =
   all.N.forEach(n => byId[n.id] = n);
   all.E = g.edges.map(e => ({ ...e, s: byId[e.a], t: byId[e.b] })).filter(e => e.s && e.t);
   $('#names').innerHTML = all.N.map(n => `<option value="${esc(n.nombre)}">`).join('');
-  const h = decodeURIComponent(location.hash.slice(1));
-  filtrar(); resize(); home(); loop(); if (byId[h]) open(byId[h]);
+  const h = decodeURIComponent(location.hash.slice(1)), qs = new URLSearchParams(location.search);
+  if (qs.has('tiempo')) $('#o-tiempo').checked = true;
+  if (qs.get('tab')) tab = qs.get('tab');
+  filtrar(); resize(); home(); loop(); encuadrar(); if (byId[h]) open(byId[h]);
 });
 
 function filtrar() {
   const on = id => $(id).checked;
-  N = all.N.filter(n => (on('#o-temas') || n.tipo !== 'tema') && (on('#o-polos') || n.tipo !== 'polo'));
+  tiempo = on('#o-tiempo');
+  N = all.N.filter(n => tiempo ? (n.tipo === 'libro' || (n.tipo === 'tema' && on('#o-temas')))
+                               : (on('#o-temas') || n.tipo !== 'tema') && (on('#o-polos') || n.tipo !== 'polo'));
   const vis = new Set(N);
   E = all.E.filter(e => vis.has(e.s) && vis.has(e.t) && (on('#o-comp') || e.k !== 'comparten')
-                     && (on('#o-men') || e.k !== 'nombra') && (on('#o-infl') || e.k !== 'influencia'));
+                     && (on('#o-men') || e.k !== 'nombra') && (on('#o-infl') || e.k !== 'influencia') && (on('#o-misma') || e.k !== 'misma idea'));
+  tiempo = on('#o-tiempo');
   alpha = Math.max(alpha, 0.5);
 }
-['#o-temas', '#o-comp', '#o-men', '#o-polos', '#o-infl'].forEach(s => $(s).onchange = filtrar);
+['#o-temas', '#o-comp', '#o-men', '#o-polos', '#o-infl', '#o-misma'].forEach(s => $(s).onchange = filtrar);
+const encuadrar = () => { fitted = false; setTimeout(() => { if (!fitted) fit(); }, 3500); };  // cuando el grafo ya se ha asentado
+$('#o-tiempo').onchange = () => { filtrar(); alpha = 1; encuadrar(); };
+let tiempo = false;
+const Y0 = 1949, Y1 = 2019, XT = y => (y - (Y0 + Y1) / 2) * 24;  // año → x en el modo línea del tiempo
 
 function tick() {
   for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {  // todos se repelen un poco
     const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
-    const min = a.r + b.r + 26, f = 5200 / d2 + (d2 < min * min ? 0.6 : 0), d = Math.sqrt(d2);
+    const min = a.r + b.r + (tiempo ? 10 : 26), f = (tiempo ? 900 : 5200) / d2 + (d2 < min * min ? 0.6 : 0), d = Math.sqrt(d2);
     dx /= d; dy /= d; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
   }
   for (const e of E) {  // muelles: más corto y más fuerte cuanto más peso; peso negativo = se repelen
@@ -128,18 +140,22 @@ function tick() {
   }
   for (const n of N) {
     n.vx -= n.x * 0.003; n.vy -= n.y * 0.003;
+    const yr = !tiempo ? 0 : n.tipo === 'libro' ? n.anio : n.tipo === 'tema' && n.crono?.length ? n.crono[0][0] : 0;
+    if (yr) { n.x = XT(yr); n.vx = 0; n.vy += ((n.tipo === 'libro' ? -160 : 160) - n.y) * 0.02; }  // fijo en su año (el tema, en el de su primera aparición): solo se mueve en vertical
     if (n === drag) continue;
     n.x += n.vx * alpha; n.y += n.vy * alpha; n.vx *= 0.6; n.vy *= 0.6;
   }
   alpha = Math.max(0.02, alpha * 0.993);
-  if (++ticks === 260 && !fitted) fit();
+  ticks++;
 }
 function fit() {  // encuadra todo el grafo
   fitted = true;
   const xs = N.map(n => n.x), ys = N.map(n => n.y);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  view.k = Math.min(1.4, 0.9 * Math.min(W / (x1 - x0 + 120), (H - 60) / (y1 - y0 + 120)));
-  view.x = -(x0 + x1) / 2 * view.k; view.y = -(y0 + y1) / 2 * view.k + 20;
+  const q = (v, f) => { const o = [...v].sort((a, b) => a - b); return o[Math.round(f * (o.length - 1))]; };  // sin los nodos sueltos
+  const [x0, x1, y0, y1] = [q(xs, .03), q(xs, .97), q(ys, .03), q(ys, .97)];
+  const pad = tiempo ? 320 : 120, yb = tiempo ? 110 : 0;  // en el tiempo: sitio para etiquetas y eje de años
+  view.k = Math.min(1.4, 0.9 * Math.min(W / (x1 - x0 + pad), (H - 60) / (y1 - y0 + 120 + yb)));
+  view.x = -(x0 + x1) / 2 * view.k + (tiempo ? 40 : 0); view.y = -(y0 + y1 + yb) / 2 * view.k + 20;
 }
 
 function neigh(n) { const s = new Set(); E.forEach(e => { if (e.s === n) s.add(e.t); if (e.t === n) s.add(e.s); }); return s; }
@@ -151,6 +167,8 @@ function draw() {
     const on = focus && (e.s === focus || e.t === focus);
     if (focus && !on && e.k === 'tema') continue;
     const infl = e.k === 'influencia';
+    if (e.k === 'misma idea') { ctx.setLineDash([2 / view.k, 4 / view.k]); ctx.strokeStyle = css('--persona'); ctx.globalAlpha = focus && !on ? 0.15 : 0.7;
+      ctx.lineWidth = (1 + e.w * 4) / view.k; ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke(); continue; }
     ctx.setLineDash(e.w < 0 ? [8 / view.k, 6 / view.k] : infl && e.fuente !== 'usuario' ? [5 / view.k, 4 / view.k] : []);
     ctx.strokeStyle = e.w < 0 ? css('--polo') : infl ? css('--infl') : on ? css('--accent') : css('--edge');
     ctx.globalAlpha = focus && !on ? 0.2 : e.k === 'tema' ? 0.5 : infl ? 0.85 : 1;
@@ -164,6 +182,14 @@ function draw() {
   }
   ctx.setLineDash([]);
   ctx.textAlign = 'center';
+  if (tiempo) {
+    const yb = Math.max(...N.map(n => n.y)) + 70;
+    ctx.globalAlpha = 1; ctx.strokeStyle = css('--line'); ctx.fillStyle = css('--muted'); ctx.lineWidth = 1 / view.k;
+    ctx.font = `${12 / view.k}px -apple-system, sans-serif`;
+    for (let y = 1950; y <= 2020; y += 10) {
+      ctx.beginPath(); ctx.moveTo(XT(y), -2000); ctx.lineTo(XT(y), yb); ctx.stroke(); ctx.fillText(y, XT(y), yb + 16 / view.k);
+    }
+  }
   for (const n of N) {
     const dim = focus && n !== focus && !nb.has(n);
     ctx.globalAlpha = dim ? 0.18 : 1;
@@ -171,11 +197,12 @@ function draw() {
     ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
     if (n === sel) { ctx.strokeStyle = css('--fg'); ctx.lineWidth = 2.5 / view.k; ctx.stroke(); }
     if (n.tipo === 'tema' && !focus && view.k < 1.2) continue;  // los temas, sin nombre salvo al acercarse
-    if (n.tipo === 'libro' && !(focus && (n === focus || nb.has(n))) && view.k < 0.95) continue;
+    if (n.tipo === 'libro' && !(focus && (n === focus || nb.has(n))) && view.k < (tiempo ? 0.4 : 0.95)) continue;
     ctx.fillStyle = css('--fg');
     const big = n.tipo === 'persona' && n.masa >= 8;
     ctx.font = `${big ? 600 : 400} ${(n.tipo === 'persona' || n.tipo === 'polo' ? 13 + (big ? 2 : 0) : 11) / view.k}px -apple-system, sans-serif`;
-    const t = n.nombre.length > 38 ? n.nombre.slice(0, 36) + '…' : n.nombre;
+    let t = n.nombre.length > 38 ? n.nombre.slice(0, 36) + '…' : n.nombre;
+    if (tiempo && n.tipo === 'libro' && n.anio) t = n.anio + ' · ' + t;
     ctx.fillText(t, n.x, n.y + n.r + 12 / view.k);
   }
   ctx.restore(); ctx.globalAlpha = 1;
@@ -207,11 +234,17 @@ const chip = (o, extra = '') => `<span class="chip" data-id="${esc(o.id)}">${esc
 const chips = l => l.map(({ o, e }) => chip(o, e.n ? ' · ' + e.n : '')).join('') || '<span class="muted">—</span>';
 const porLibro = fr => { const m = {}; fr.forEach(([l, t]) => (m[l] = m[l] || []).push(t)); return m; };
 const libroPorNombre = nom => all.N.find(n => n.tipo === 'libro' && n.nombre === nom);
-const ideaBlock = (x, open) => `<details${open ? ' open' : ''}><summary>${esc(x.nombre)} <span class="muted">· ${x.libros_n} libros</span></summary>
-  ${Object.entries(x.libros).map(([l, fs]) => `<div style="margin-top:6px"><b>${esc(l)}</b><ul>${fs.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</details>`;
+const perChips = l => (l || []).map(([p, k]) => byId['p:' + p] ? chip(byId['p:' + p], ' · ' + k) : `<span class="chip">${esc(p)} · ${k}</span>`).join('');
+const cronoHtml = c => (c || []).length ? `<div class="crono">Primera vez: <span class="first">${c[0][0]} · ${esc(c[0][1])}</span>
+  · luego en ${c.length - 1} libro${c.length > 2 ? 's' : ''} más, hasta ${c[c.length - 1][0]}</div>` : '';
+const anioDe = l => libroPorNombre(l)?.anio || '';
+const atribHtml = a => (a || []).length ? `<div style="margin:6px 0"><span class="muted">Se la atribuyen a: </span>${perChips(a.slice(0, 6))}</div>` : '';
+const ideaBlock = (x, open) => `<details${open ? ' open' : ''}><summary>${esc(x.nombre)} <span class="muted">· ${x.libros_n} libros${x.crono && x.crono[0] ? ' · desde ' + x.crono[0][0] : ''}</span></summary>
+  ${atribHtml(x.atribuida)}${cronoHtml(x.crono)}
+  ${Object.entries(x.libros).map(([l, fs]) => `<div style="margin-top:6px"><span class="muted">${anioDe(l)}</span> <b>${esc(l)}</b><ul>${fs.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</details>`;
 
 function home() {
-  sel = null; history.replaceState(null, '', location.pathname);
+  sel = null; history.replaceState(null, '', location.pathname + location.search);
   const r = G.resumen, pct = Math.round(100 * r.ideas_repetidas / r.ideas_distintas);
   let h = `<h1>Mapa de ideas de 22 libros de inversión</h1>
   <p class="muted">¿Me he leído ya este libro? Un modelo local leyó los libros capítulo a capítulo y sacó sus ideas clave;
@@ -221,7 +254,7 @@ function home() {
     <div class="stat"><b>${r.ideas_distintas.toLocaleString('es')}</b><span>ideas distintas</span></div>
     <div class="stat"><b>${r.ideas_repetidas}</b><span>en 2 o más libros</span></div></div>
   <p class="muted">Clic en un punto para su ficha · arrastra para moverte · rueda para zoom.</p>
-  <div class="tabs">${[['ideas', 'Ideas repetidas'], ['formulas', 'Fórmulas'], ['libros', '¿Ya me lo he leído?'], ['personas', 'Personas']]
+  <div class="tabs">${[['ideas', 'Ideas repetidas'], ['tiempo', 'Línea del tiempo'], ['personas', 'De quién son'], ['libros', '¿Ya me lo he leído?'], ['formulas', 'Fórmulas']]
     .map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div id="tabc"></div>
   <p class="muted" style="margin-top:24px">Generado el ${esc(G.fecha)} · Las frases son resúmenes de un modelo, no citas.</p>`;
   $('#side').innerHTML = h;
@@ -236,6 +269,19 @@ function tabla(t) {
       ${L.slice(0, 60).map((x, i) => ideaBlock(x, false).replace('</summary>', ` <span class="tag">${x.fuentes} fuentes</span></summary>`)).join('')}
       <p class="muted">${L.length} en total: <a href="data/${t}.json">${t}.json</a></p>`;
   }
+  if (t === 'tiempo') {
+    const B = all.N.filter(n => n.tipo === 'libro').sort((a, b) => a.anio - b.anio || b.estrena - a.estrena);
+    const mx = Math.max(...B.map(b => b.estrena));
+    return `<p class="muted">Cada libro en el año de su primera edición. <b>Estrena</b>: ideas que aparecen por primera vez en ese libro
+      y luego repiten otros. <b>Ya dicho</b>: parte de sus ideas que ya estaba en un libro anterior.
+      Activa «línea del tiempo» arriba para ver el grafo por años: cada libro en su año y cada tema (verde) en el año en que
+      aparece por primera vez, unido a los libros que lo repiten después.</p>
+      <table><tr><th>Año</th><th>Libro</th><th class="n">estrena</th><th class="n">ya dicho</th></tr>
+      ${B.map(b => `<tr class="click" data-id="${esc(b.id)}"><td class="n" style="text-align:left;width:44px">${b.anio}</td><td>${esc(b.nombre)}
+        <div class="bar" style="width:${100 * b.estrena / mx}%"></div></td><td class="n">${b.estrena}</td><td class="n">${b.ya_antes_pct} %</td></tr>`).join('')}</table>
+      <p class="muted">Ojo: «primera vez» es entre estos 22 libros. El más antiguo (Graham, 1949) estrena por fuerza todo lo que dice;
+      su edición leída es la de 1973 con comentarios de Jason Zweig (2003), y lo que el modelo atribuye a Zweig cuenta como 2003.</p>`;
+  }
   if (t === 'libros') {
     const B = all.N.filter(n => n.tipo === 'libro').sort((a, b) => b.repetidas_pct - a.repetidas_pct);
     const pares = all.E.filter(e => e.k === 'comparten').sort((a, b) => b.jaccard - a.jaccard).slice(0, 15);
@@ -248,7 +294,22 @@ function tabla(t) {
       Todos los pares: <a href="data/parecidos.csv">parecidos.csv</a></p>`;
   }
   const P = all.N.filter(n => n.tipo === 'persona').sort((a, b) => b.libros_ajenos - a.libros_ajenos || b.menciones - a.menciones);
-  return `<p class="muted">En cuántos de los 22 libros aparece cada persona. La segunda columna no cuenta los libros que escribió
+  const PA = all.N.filter(n => n.tipo === 'persona' && n.atrib_ideas).sort((a, b) => b.atrib_ideas - a.atrib_ideas);
+  const todos = new Set(PA.flatMap(p => p.comparte.map(([q]) => q)).concat(PA.map(p => p.nombre)));
+  const ape = q => q.split(' ').slice(-1)[0], dup = new Set([...todos].map(ape).filter((a, i, l) => l.indexOf(a) !== i));
+  const corto = q => dup.has(ape(q)) ? q : ape(q);  // «Buffett» sería ambiguo (Warren / Mary)
+  const B = byId['p:Warren Buffett'], bref = B ? B.comparte.filter(([q]) => byId['p:' + q]?.referente) : [];
+  return `<p class="muted">¿De quién es cada idea? Para cada idea, un modelo local leyó su pasaje en el libro y dijo a quién se la
+    atribuye el texto (la cita, la enseñó, la practica) o si es del propio autor.</p>
+    ${B && bref.length ? `<div class="stat" style="margin:10px 0"><b style="font-size:15px;margin-bottom:4px">¿De quién son las ideas de Buffett?</b>
+      <span>De sus ${B.rep_n} ideas que salen en varios libros, los libros atribuyen también a
+      ${bref.map(([q, k]) => `<strong style="color:var(--fg)">${esc(q)}</strong> el ${Math.round(100 * k / B.rep_n)} %`).join(', ')}. En total, el <strong style="color:var(--fg)">${Math.round(100 * B.rep_ref / B.rep_n)} %</strong>
+      se atribuye también a alguno de ellos; el ${100 - Math.round(100 * B.rep_ref / B.rep_n)} %, solo a él.</span></div>` : ''}
+    <table><tr><th>Persona</th><th class="n">ideas</th><th class="n">libros</th><th style="padding-left:12px">comparte más ideas con</th></tr>
+    ${PA.map(p => `<tr class="click" data-id="${esc(p.id)}"><td>${esc(p.nombre)}</td><td class="n"><b>${p.atrib_ideas}</b></td>
+      <td class="n">${p.atrib_libros.length}</td><td class="muted" style="padding-left:12px">${p.comparte.slice(0, 3).map(([q, k]) => esc(corto(q)) + ' ' + k).join(' · ')}</td></tr>`).join('')}</table>
+    <h3>Cuántos libros nombran a cada persona</h3>
+    <p class="muted">En cuántos de los 22 libros aparece cada persona. La segunda columna no cuenta los libros que escribió
     ni los que tratan de ella: Buffett tiene 1.677 menciones, pero 1.261 vienen de un solo libro sobre él. El tamaño en el mapa es esta columna.</p>
     <table><tr><th>Persona</th><th class="n">libros</th><th class="n">sin los suyos</th><th class="n">menciones</th></tr>
     ${P.map(p => `<tr class="click" data-id="${esc(p.id)}"><td>${esc(p.nombre)}</td><td class="n">${p.libros_n}</td>
@@ -264,7 +325,8 @@ function open(n, center) {
   let h = `<span class="back">← Volver</span><h2>${esc(n.titulo || n.nombre)}</h2>`;
   if (n.tipo === 'libro') {
     const p = n.postura || {};
-    h += `<div class="muted">${esc(n.autor || 'autor desconocido')}${n.sobre_buffett ? '<span class="tag">libro sobre Buffett</span>' : ''}</div>
+    h += `<div class="muted">${esc(n.autor || 'autor desconocido')} · ${n.anio || '¿?'}${n.edicion ? ` (edición leída: ${n.edicion})` : ''}${n.sobre_buffett ? '<span class="tag">libro sobre Buffett</span>' : ''}</div>
+      ${n.nota ? `<div class="muted">${esc(n.nota)}</div>` : ''}
       <div class="stats"><div class="stat"><b>${n.distintas}</b><span>ideas distintas</span></div>
       <div class="stat"><b>${n.solo}</b><span>solo en este libro</span></div>
       <div class="stat"><b>${n.repetidas_pct} %</b><span>ya está en otros</span></div></div>`;
@@ -273,6 +335,10 @@ function open(n, center) {
     h += `<h3>Si ya has leído…</h3><table>${n.parecidos.map(([id, k, pc]) => `<tr class="click" data-id="${esc(id)}"><td>${esc(byId[id].nombre)}</td>
       <td class="n">${k} ideas</td><td class="n">${pc} %</td></tr>`).join('')}</table>
       <div class="muted">…ya conoces ese porcentaje de las ideas de este libro.</div>`;
+    h += `<h3>En el tiempo</h3><div class="muted">Estrena <b>${n.estrena}</b> ideas que repiten libros posteriores ·
+      el ${n.ya_antes_pct} % de sus ideas ya estaba en un libro anterior.</div>`;
+    if (n.estrena_top.length) h += `<ul>${n.estrena_top.map(([t, k]) => `<li>${esc(t)} <span class="muted">· luego en ${k - 1} libros más</span></li>`).join('')}</ul>`;
+    if (n.atribuye.length) h += `<h3>De quién dice que son sus ideas</h3><div>${perChips(n.atribuye)}</div>`;
     h += `<h3>Escrito por / trata de</h3><div>${chips(rel(n, 'escribió').concat(rel(n, 'trata de')))}</div>`;
     h += `<h3>Personas que nombra (veces)</h3><div>${chips(rel(n, 'nombra').sort((a, b) => b.e.n - a.e.n))}</div>`;
     h += `<h3>Temas repetidos que toca</h3><div>${chips(rel(n, 'tema'))}</div>`;
@@ -283,6 +349,20 @@ function open(n, center) {
     const inf = all.E.filter(e => e.k === 'influencia' && (e.s === n || e.t === n));
     if (inf.length) h += `<h3>Relaciones</h3><ul>${inf.map(e => `<li>${e.s === n ? `<b>${esc(e.rel)}</b> ${chip(e.t)}` : `${chip(e.s)} <b>${esc(e.rel)}</b> ${esc(n.nombre)}`}
       ${e.fuente !== 'usuario' ? '<span class="tag">a revisar</span>' : ''}${e.nota ? `<div class="muted">${esc(e.nota)}</div>` : ''}</li>`).join('')}</ul>`;
+    if (n.atrib_ideas) {
+      h += `<h3>Ideas que le atribuyen los libros</h3><div class="muted">${n.atrib_ideas} ideas en ${n.atrib_libros.length} libros</div>
+        <table>${n.atrib_libros.map(([l, k]) => { const b = libroPorNombre(l);
+          return `<tr class="click" data-id="${esc(b?.id)}"><td>${esc(l)}</td><td class="n">${k}</td></tr>`; }).join('')}</table>`;
+      const ref = n.comparte.filter(([q]) => byId['p:' + q]?.referente), aut = n.comparte.filter(([q]) => !byId['p:' + q]?.referente);
+      if (ref.length && n.rep_n) h += `<h3>¿De quién vienen sus ideas?</h3><div class="muted">De sus ${n.rep_n} ideas que salen en varios libros,
+        cuántas atribuyen también los libros a otro referente (alguien a quien 3 o más libros atribuyen ideas):</div>
+        <table style="margin-top:6px">${ref.map(([q, k]) => `<tr class="click" data-id="${esc('p:' + q)}"><td>${esc(q)}
+          <div class="bar" style="width:${Math.round(100 * k / n.rep_n)}%;background:var(--persona)"></div></td>
+          <td class="n">${k}</td><td class="n">${Math.round(100 * k / n.rep_n)} %</td></tr>`).join('')}</table>`;
+      if (aut.length) h += `<h3>Autores que dicen lo mismo</h3><div style="margin-top:6px">${perChips(aut)}</div>`;
+      if (n.atrib_top.length) h += `<h3>Sus ideas más repetidas</h3><ul>${n.atrib_top.map(([t, k]) => { const x = IDEAS.find(i => i.nombre === t);
+        return `<li>${esc(t)} <span class="muted">· se la atribuyen ${k} libro${k > 1 ? 's' : ''}${x ? ` · la idea sale en ${x.libros_n} · desde ${x.crono[0][0]}` : ''}</span></li>`; }).join('')}</ul>`;
+    }
     if (n.escribio.length) h += `<h3>Escribió</h3><ul>${n.escribio.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (n.trata.length) h += `<h3>Libros sobre esta persona</h3><ul>${n.trata.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (n.libros.length) h += `<h3>La nombran</h3><table>${n.libros.map(([l, k]) => { const b = libroPorNombre(l);
@@ -290,10 +370,11 @@ function open(n, center) {
   } else {
     const m = porLibro(n.frases);
     h += `<div class="muted">${n.tipo === 'polo' ? 'Polo' : 'Tema'} · ${Object.keys(m).length} libros · ${n.frases.length} frases</div>`;
+    h += atribHtml(n.atribuida) + cronoHtml(n.crono);
     if (n.tipo === 'polo') h += `<p class="muted">La diversificación no es un tema sino dos polos que se repelen. Cada libro tira hacia lo que
       defiende (un modelo local clasificó cada frase); el que dice las dos cosas queda en medio.</p>`;
-    for (const [l, fs] of Object.entries(m))
-      h += `<details${Object.keys(m).length < 8 ? ' open' : ''}><summary>${esc(l)} <span class="muted">(${fs.length})</span></summary>
+    for (const [l, fs] of Object.entries(m).sort((a, b) => (anioDe(a[0]) || 9999) - (anioDe(b[0]) || 9999)))
+      h += `<details${Object.keys(m).length < 8 ? ' open' : ''}><summary><span class="muted">${anioDe(l)}</span> ${esc(l)} <span class="muted">(${fs.length})</span></summary>
         <ul>${fs.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
   }
   $('#side').innerHTML = h; $('#side').scrollTop = 0; bind();
