@@ -1,0 +1,6 @@
+*.sqlite
+*.pdf
+*.epub
+*.log
+__pycache__/
+.DS_Store

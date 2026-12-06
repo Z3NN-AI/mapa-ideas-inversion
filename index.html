@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de ideas · 22 libros de inversión</title>
+<meta name="description" content="Qué ideas se repiten en 22 libros clásicos de inversión, quién nombra a quién y cuánto se parecen los libros entre sí.">
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --fg:#1d1d1b; --muted:#6b6b66; --line:#e2e2dd; --accent:#3a6df0;
+          --libro:#3a6df0; --persona:#d9822b; --tema:#2f9e6e; --polo:#b4469b; --infl:#c0392b; --edge:rgba(60,60,55,.16); --src:#f0efe9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --card:#1e1e1c; --fg:#ecece8; --muted:#9a9a93; --line:#30302d; --accent:#7c9dff;
+            --libro:#7c9dff; --persona:#f0a35e; --tema:#5cc79a; --polo:#e07ccb; --infl:#ff7b6b; --edge:rgba(220,220,210,.14); --src:#252522; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         display:grid; grid-template-columns:minmax(0,1fr) 460px; height:100vh; overflow:hidden; }
+  @media (max-width:900px) { body { grid-template-columns:1fr; grid-template-rows:62vh auto; height:auto; overflow:auto; } }
+  #wrap { position:relative; min-height:0; }
+  canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+  .top { position:absolute; top:12px; left:12px; right:12px; display:flex; gap:10px 14px; align-items:center; flex-wrap:wrap; pointer-events:none; }
+  .top > * { pointer-events:auto; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  input[type=search] { padding:7px 12px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); font-size:14px; width:260px; }
+  .leg, .opt { font-size:12px; color:var(--muted); display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+               background:color-mix(in srgb, var(--bg) 80%, transparent); border-radius:8px; padding:2px 6px; }
+  .opt label { display:flex; gap:4px; align-items:center; cursor:pointer; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  .arrow { display:inline-block; width:16px; border-top:2px solid var(--infl); margin-right:4px; vertical-align:middle; }
+  aside { border-left:1px solid var(--line); background:var(--card); overflow:auto; padding:18px 20px 40px; }
+  h1 { margin:0 0 6px; font-size:21px; } h2 { margin:0 0 4px; font-size:20px; }
+  h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:20px 0 6px; }
+  .muted { color:var(--muted); font-size:13px; } p { margin:6px 0; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+  .stat { background:var(--src); border-radius:10px; padding:8px 10px; } .stat b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .tabs { display:flex; gap:4px; margin:16px 0 8px; flex-wrap:wrap; }
+  .tabs button { font:inherit; font-size:13px; border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:99px; padding:3px 11px; cursor:pointer; }
+  .tabs button.on { background:var(--fg); color:var(--card); border-color:var(--fg); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { padding:4px 0; vertical-align:top; text-align:left; } th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.n, th.n { text-align:right; color:var(--muted); width:54px; font-variant-numeric:tabular-nums; }
+  tr.click { cursor:pointer; } tr.click:hover td { color:var(--accent); }
+  .bar { height:5px; border-radius:3px; background:var(--accent); opacity:.55; margin-top:3px; }
+  .chip { display:inline-block; font-size:12px; padding:2px 9px; border-radius:99px; border:1px solid var(--line); margin:0 4px 5px 0; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; background:var(--src); color:var(--muted); margin-left:4px; }
+  details { background:var(--src); border-radius:10px; padding:8px 11px; margin-bottom:7px; font-size:13px; }
+  summary { cursor:pointer; font-weight:600; } summary .muted { font-weight:400; }
+  ul { padding-left:18px; margin:6px 0; font-size:13px; } li { margin-bottom:5px; }
+  .back { font-size:13px; cursor:pointer; color:var(--accent); display:inline-block; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div class="top">
+    <input id="find" type="search" placeholder="Buscar libro, persona o tema…" list="names">
+    <datalist id="names"></datalist>
+    <span class="leg"><span><span class="dot" style="background:var(--libro)"></span>libro</span>
+      <span><span class="dot" style="background:var(--persona)"></span>persona</span>
+      <span><span class="dot" style="background:var(--tema)"></span>tema (6+ libros)</span>
+      <span><span class="dot" style="background:var(--polo)"></span>polo</span>
+      <span><span class="arrow"></span>influencia</span></span>
+    <span class="opt">
+      <label><input type="checkbox" id="o-temas" checked>temas</label>
+      <label><input type="checkbox" id="o-comp" checked>ideas compartidas</label>
+      <label><input type="checkbox" id="o-men" checked>menciones</label>
+      <label><input type="checkbox" id="o-infl" checked>influencias</label>
+      <label><input type="checkbox" id="o-polos" checked>polos</label>
+    </span>
+  </div>
+</div>
+<aside id="side"></aside>
+<script>
+const REPO = 'https://github.com/Z3NN-AI/mapa-ideas-inversion';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let N = [], E = [], byId = {}, sel = null, hover = null, all = { N: [], E: [] }, G = null, IDEAS = [], FORM = [];
+let view = { x: 0, y: 0, k: 0.6 }, W = 0, H = 0, alpha = 1, ticks = 0, fitted = false, tab = 'ideas';
+
+function resize() {
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', () => { resize(); draw(); });
+
+Promise.all(['data/grafo.json', 'data/ideas.json', 'data/formulas.json'].map(u => fetch(u).then(r => r.json())))
+.then(([g, ideas, form]) => {
+  G = g; IDEAS = ideas; FORM = form;
+  const mx = t => Math.max(1, ...g.nodes.filter(n => n.tipo === t).map(n => n.masa));
+  const M = { persona: mx('persona'), libro: mx('libro'), tema: mx('tema') };
+  all.N = g.nodes.map((n, i) => ({ ...n,
+    r: n.tipo === 'persona' ? 6 + 26 * Math.sqrt(n.masa / M.persona) : n.tipo === 'libro' ? 8 + 12 * Math.sqrt(n.masa / M.libro)
+       : n.tipo === 'polo' ? 20 : 4 + 7 * Math.sqrt(n.masa / M.tema),
+    x: Math.cos(i * 2.4) * (80 + i * 9), y: Math.sin(i * 2.4) * (80 + i * 9), vx: 0, vy: 0 }));
+  all.N.forEach(n => byId[n.id] = n);
+  all.E = g.edges.map(e => ({ ...e, s: byId[e.a], t: byId[e.b] })).filter(e => e.s && e.t);
+  $('#names').innerHTML = all.N.map(n => `<option value="${esc(n.nombre)}">`).join('');
+  const h = decodeURIComponent(location.hash.slice(1));
+  filtrar(); resize(); home(); loop(); if (byId[h]) open(byId[h]);
+});
+
+function filtrar() {
+  const on = id => $(id).checked;
+  N = all.N.filter(n => (on('#o-temas') || n.tipo !== 'tema') && (on('#o-polos') || n.tipo !== 'polo'));
+  const vis = new Set(N);
+  E = all.E.filter(e => vis.has(e.s) && vis.has(e.t) && (on('#o-comp') || e.k !== 'comparten')
+                     && (on('#o-men') || e.k !== 'nombra') && (on('#o-infl') || e.k !== 'influencia'));
+  alpha = Math.max(alpha, 0.5);
+}
+['#o-temas', '#o-comp', '#o-men', '#o-polos', '#o-infl'].forEach(s => $(s).onchange = filtrar);
+
+function tick() {
+  for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {  // todos se repelen un poco
+    const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
+    const min = a.r + b.r + 26, f = 5200 / d2 + (d2 < min * min ? 0.6 : 0), d = Math.sqrt(d2);
+    dx /= d; dy /= d; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+  }
+  for (const e of E) {  // muelles: más corto y más fuerte cuanto más peso; peso negativo = se repelen
+    const dx = e.t.x - e.s.x, dy = e.t.y - e.s.y, d = Math.hypot(dx, dy) || 1;
+    let f;
+    if (e.w < 0) f = d < 700 ? -(700 - d) * 0.01 : 0;
+    else f = (d - (e.s.r + e.t.r + 40 + 260 * (1 - e.w))) * 0.004 * (0.3 + e.w * 2.5) * (e.k === 'tema' ? 0.5 : 1);
+    e.s.vx += dx / d * f; e.s.vy += dy / d * f; e.t.vx -= dx / d * f; e.t.vy -= dy / d * f;
+  }
+  for (const n of N) {
+    n.vx -= n.x * 0.003; n.vy -= n.y * 0.003;
+    if (n === drag) continue;
+    n.x += n.vx * alpha; n.y += n.vy * alpha; n.vx *= 0.6; n.vy *= 0.6;
+  }
+  alpha = Math.max(0.02, alpha * 0.993);
+  if (++ticks === 260 && !fitted) fit();
+}
+function fit() {  // encuadra todo el grafo
+  fitted = true;
+  const xs = N.map(n => n.x), ys = N.map(n => n.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  view.k = Math.min(1.4, 0.9 * Math.min(W / (x1 - x0 + 120), (H - 60) / (y1 - y0 + 120)));
+  view.x = -(x0 + x1) / 2 * view.k; view.y = -(y0 + y1) / 2 * view.k + 20;
+}
+
+function neigh(n) { const s = new Set(); E.forEach(e => { if (e.s === n) s.add(e.t); if (e.t === n) s.add(e.s); }); return s; }
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2 + view.x, H / 2 + view.y); ctx.scale(view.k, view.k);
+  const focus = sel || hover, nb = focus ? neigh(focus) : null;
+  for (const e of E) {
+    const on = focus && (e.s === focus || e.t === focus);
+    if (focus && !on && e.k === 'tema') continue;
+    const infl = e.k === 'influencia';
+    ctx.setLineDash(e.w < 0 ? [8 / view.k, 6 / view.k] : infl && e.fuente !== 'usuario' ? [5 / view.k, 4 / view.k] : []);
+    ctx.strokeStyle = e.w < 0 ? css('--polo') : infl ? css('--infl') : on ? css('--accent') : css('--edge');
+    ctx.globalAlpha = focus && !on ? 0.2 : e.k === 'tema' ? 0.5 : infl ? 0.85 : 1;
+    ctx.lineWidth = (on ? 1.6 : 1) * (e.w < 0 ? 2 : infl ? 2.2 : 0.5 + Math.abs(e.w) * 5) / view.k;
+    ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke();
+    if (infl) {  // punta de flecha en el destino
+      const a = Math.atan2(e.t.y - e.s.y, e.t.x - e.s.x), px = e.t.x - Math.cos(a) * (e.t.r + 3), py = e.t.y - Math.sin(a) * (e.t.r + 3), L = 11 / view.k;
+      ctx.setLineDash([]); ctx.fillStyle = css('--infl'); ctx.beginPath(); ctx.moveTo(px, py);
+      ctx.lineTo(px - L * Math.cos(a - .4), py - L * Math.sin(a - .4)); ctx.lineTo(px - L * Math.cos(a + .4), py - L * Math.sin(a + .4)); ctx.fill();
+    }
+  }
+  ctx.setLineDash([]);
+  ctx.textAlign = 'center';
+  for (const n of N) {
+    const dim = focus && n !== focus && !nb.has(n);
+    ctx.globalAlpha = dim ? 0.18 : 1;
+    ctx.fillStyle = css('--' + n.tipo);
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
+    if (n === sel) { ctx.strokeStyle = css('--fg'); ctx.lineWidth = 2.5 / view.k; ctx.stroke(); }
+    if (n.tipo === 'tema' && !focus && view.k < 1.2) continue;  // los temas, sin nombre salvo al acercarse
+    if (n.tipo === 'libro' && !(focus && (n === focus || nb.has(n))) && view.k < 0.95) continue;
+    ctx.fillStyle = css('--fg');
+    const big = n.tipo === 'persona' && n.masa >= 8;
+    ctx.font = `${big ? 600 : 400} ${(n.tipo === 'persona' || n.tipo === 'polo' ? 13 + (big ? 2 : 0) : 11) / view.k}px -apple-system, sans-serif`;
+    const t = n.nombre.length > 38 ? n.nombre.slice(0, 36) + '…' : n.nombre;
+    ctx.fillText(t, n.x, n.y + n.r + 12 / view.k);
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function loop() { tick(); draw(); requestAnimationFrame(loop); }
+
+const world = (cx, cy) => { const r = cv.getBoundingClientRect();
+  return [(cx - r.left - W / 2 - view.x) / view.k, (cy - r.top - H / 2 - view.y) / view.k]; };
+const hit = (cx, cy) => { const [x, y] = world(cx, cy);
+  return N.find(n => Math.hypot(n.x - x, n.y - y) < n.r + 4); };
+let drag = null, pan = null, moved = false;
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); moved = false;
+  drag = hit(e.clientX, e.clientY); if (!drag) pan = [e.clientX - view.x, e.clientY - view.y]; };
+cv.onpointermove = e => {
+  if (drag) { [drag.x, drag.y] = world(e.clientX, e.clientY); drag.vx = drag.vy = 0; moved = true; alpha = Math.max(alpha, 0.3); }
+  else if (pan) { view.x = e.clientX - pan[0]; view.y = e.clientY - pan[1]; moved = true; }
+  else { const h = hit(e.clientX, e.clientY); if (h !== hover) hover = h; cv.style.cursor = h ? 'pointer' : 'grab'; }
+};
+cv.onpointerup = e => { if (!moved) { const n = hit(e.clientX, e.clientY); if (n) open(n); else if (sel) { sel = null; home(); } } drag = pan = null; };
+cv.onwheel = e => { e.preventDefault(); fitted = true;
+  const k = Math.min(4, Math.max(0.15, view.k * Math.exp(-e.deltaY * 0.0015)));
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - W / 2, my = e.clientY - r.top - H / 2;
+  view.x = mx - (mx - view.x) * k / view.k; view.y = my - (my - view.y) * k / view.k; view.k = k; };
+$('#find').onchange = e => { const n = all.N.find(n => n.nombre.toLowerCase() === e.target.value.toLowerCase()); if (n) open(n, true); };
+
+// ---------------- panel lateral
+const rel = (n, k) => all.E.filter(e => e.k === k && (e.s === n || e.t === n)).map(e => ({ o: e.s === n ? e.t : e.s, e }));
+const chip = (o, extra = '') => `<span class="chip" data-id="${esc(o.id)}">${esc(o.nombre)}${extra}</span>`;
+const chips = l => l.map(({ o, e }) => chip(o, e.n ? ' · ' + e.n : '')).join('') || '<span class="muted">—</span>';
+const porLibro = fr => { const m = {}; fr.forEach(([l, t]) => (m[l] = m[l] || []).push(t)); return m; };
+const libroPorNombre = nom => all.N.find(n => n.tipo === 'libro' && n.nombre === nom);
+const ideaBlock = (x, open) => `<details${open ? ' open' : ''}><summary>${esc(x.nombre)} <span class="muted">· ${x.libros_n} libros</span></summary>
+  ${Object.entries(x.libros).map(([l, fs]) => `<div style="margin-top:6px"><b>${esc(l)}</b><ul>${fs.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</details>`;
+
+function home() {
+  sel = null; history.replaceState(null, '', location.pathname);
+  const r = G.resumen, pct = Math.round(100 * r.ideas_repetidas / r.ideas_distintas);
+  let h = `<h1>Mapa de ideas de 22 libros de inversión</h1>
+  <p class="muted">¿Me he leído ya este libro? Un modelo local leyó los libros capítulo a capítulo y sacó sus ideas clave;
+  luego se juntaron las que dicen lo mismo. Aquí se ve qué se repite, quién nombra a quién y qué aporta cada libro.
+  <a href="${REPO}">Cómo se hizo</a>.</p>
+  <div class="stats"><div class="stat"><b>${r.ideas.toLocaleString('es')}</b><span>ideas sacadas</span></div>
+    <div class="stat"><b>${r.ideas_distintas.toLocaleString('es')}</b><span>ideas distintas</span></div>
+    <div class="stat"><b>${r.ideas_repetidas}</b><span>en 2 o más libros</span></div></div>
+  <p class="muted">Clic en un punto para su ficha · arrastra para moverte · rueda para zoom.</p>
+  <div class="tabs">${[['ideas', 'Ideas repetidas'], ['formulas', 'Fórmulas'], ['libros', '¿Ya me lo he leído?'], ['personas', 'Personas']]
+    .map(([k, t]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div id="tabc"></div>
+  <p class="muted" style="margin-top:24px">Generado el ${esc(G.fecha)} · Las frases son resúmenes de un modelo, no citas.</p>`;
+  $('#side').innerHTML = h;
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; home(); });
+  $('#tabc').innerHTML = tabla(tab); bind();
+}
+function tabla(t) {
+  if (t === 'ideas' || t === 'formulas') {
+    const L = t === 'ideas' ? IDEAS : FORM;
+    return `<p class="muted">${t === 'ideas' ? 'Las ideas que más libros repiten.' : 'Reglas, criterios y fórmulas que repiten varios libros.'}
+      «Fuentes» cuenta los 5 libros sobre Buffett como una sola, para que Buffett citado 5 veces no parezca 5 autores.</p>
+      ${L.slice(0, 60).map((x, i) => ideaBlock(x, false).replace('</summary>', ` <span class="tag">${x.fuentes} fuentes</span></summary>`)).join('')}
+      <p class="muted">${L.length} en total: <a href="data/${t}.json">${t}.json</a></p>`;
+  }
+  if (t === 'libros') {
+    const B = all.N.filter(n => n.tipo === 'libro').sort((a, b) => b.repetidas_pct - a.repetidas_pct);
+    const pares = all.E.filter(e => e.k === 'comparten').sort((a, b) => b.jaccard - a.jaccard).slice(0, 15);
+    return `<p class="muted">Qué parte de las ideas de cada libro aparece también en algún otro de los 22.</p>
+      <table><tr><th>Libro</th><th class="n">repetido</th></tr>${B.map(b => `<tr class="click" data-id="${esc(b.id)}"><td>${esc(b.nombre)}
+        <div class="bar" style="width:${b.repetidas_pct}%"></div></td><td class="n">${b.repetidas_pct} %</td></tr>`).join('')}</table>
+      <h3>Los pares de libros que más se parecen</h3>
+      <table><tr><th>Libros</th><th class="n">ideas en común</th></tr>${pares.map(e => `<tr><td>${chip(e.s)} ${chip(e.t)}</td><td class="n">${e.n}</td></tr>`).join('')}</table>
+      <p class="muted">Ordenados por Jaccard (ideas en común / ideas de los dos), para que los libros largos no ganen siempre.
+      Todos los pares: <a href="data/parecidos.csv">parecidos.csv</a></p>`;
+  }
+  const P = all.N.filter(n => n.tipo === 'persona').sort((a, b) => b.libros_ajenos - a.libros_ajenos || b.menciones - a.menciones);
+  return `<p class="muted">En cuántos de los 22 libros aparece cada persona. La segunda columna no cuenta los libros que escribió
+    ni los que tratan de ella: Buffett tiene 1.677 menciones, pero 1.261 vienen de un solo libro sobre él. El tamaño en el mapa es esta columna.</p>
+    <table><tr><th>Persona</th><th class="n">libros</th><th class="n">sin los suyos</th><th class="n">menciones</th></tr>
+    ${P.map(p => `<tr class="click" data-id="${esc(p.id)}"><td>${esc(p.nombre)}</td><td class="n">${p.libros_n}</td>
+      <td class="n"><b>${p.libros_ajenos}</b></td><td class="n">${p.menciones.toLocaleString('es')}</td></tr>`).join('')}</table>`;
+}
+function bind() {
+  document.querySelectorAll('#side [data-id]').forEach(c => { if (byId[c.dataset.id]) c.onclick = () => open(byId[c.dataset.id], true); });
+  const b = $('#side .back'); if (b) b.onclick = home;
+}
+
+function open(n, center) {
+  sel = n; history.replaceState(null, '', '#' + encodeURIComponent(n.id)); if (center) { view.x = -n.x * view.k; view.y = -n.y * view.k; fitted = true; }
+  let h = `<span class="back">← Volver</span><h2>${esc(n.titulo || n.nombre)}</h2>`;
+  if (n.tipo === 'libro') {
+    const p = n.postura || {};
+    h += `<div class="muted">${esc(n.autor || 'autor desconocido')}${n.sobre_buffett ? '<span class="tag">libro sobre Buffett</span>' : ''}</div>
+      <div class="stats"><div class="stat"><b>${n.distintas}</b><span>ideas distintas</span></div>
+      <div class="stat"><b>${n.solo}</b><span>solo en este libro</span></div>
+      <div class="stat"><b>${n.repetidas_pct} %</b><span>ya está en otros</span></div></div>`;
+    if (p.diversificar || p.concentrar) h += `<div class="muted">Diversificación: ${p.diversificar || 0} frases a favor de diversificar,
+      ${p.concentrar || 0} a favor de concentrar.</div>`;
+    h += `<h3>Si ya has leído…</h3><table>${n.parecidos.map(([id, k, pc]) => `<tr class="click" data-id="${esc(id)}"><td>${esc(byId[id].nombre)}</td>
+      <td class="n">${k} ideas</td><td class="n">${pc} %</td></tr>`).join('')}</table>
+      <div class="muted">…ya conoces ese porcentaje de las ideas de este libro.</div>`;
+    h += `<h3>Escrito por / trata de</h3><div>${chips(rel(n, 'escribió').concat(rel(n, 'trata de')))}</div>`;
+    h += `<h3>Personas que nombra (veces)</h3><div>${chips(rel(n, 'nombra').sort((a, b) => b.e.n - a.e.n))}</div>`;
+    h += `<h3>Temas repetidos que toca</h3><div>${chips(rel(n, 'tema'))}</div>`;
+    h += `<h3>Lo que solo dice este libro (${n.unicas.length})</h3><ul>${n.unicas.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  } else if (n.tipo === 'persona') {
+    h += `<div class="muted">Aparece en ${n.libros_n} de los 22 libros (${n.libros_ajenos} sin contar los suyos o sobre ${n.nombre.split(' ')[0]})
+      · ${n.menciones.toLocaleString('es')} menciones</div>`;
+    const inf = all.E.filter(e => e.k === 'influencia' && (e.s === n || e.t === n));
+    if (inf.length) h += `<h3>Relaciones</h3><ul>${inf.map(e => `<li>${e.s === n ? `<b>${esc(e.rel)}</b> ${chip(e.t)}` : `${chip(e.s)} <b>${esc(e.rel)}</b> ${esc(n.nombre)}`}
+      ${e.fuente !== 'usuario' ? '<span class="tag">a revisar</span>' : ''}${e.nota ? `<div class="muted">${esc(e.nota)}</div>` : ''}</li>`).join('')}</ul>`;
+    if (n.escribio.length) h += `<h3>Escribió</h3><ul>${n.escribio.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    if (n.trata.length) h += `<h3>Libros sobre esta persona</h3><ul>${n.trata.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    if (n.libros.length) h += `<h3>La nombran</h3><table>${n.libros.map(([l, k]) => { const b = libroPorNombre(l);
+      return `<tr class="click" data-id="${esc(b?.id)}"><td>${esc(l)}</td><td class="n">${k}</td></tr>`; }).join('')}</table>`;
+  } else {
+    const m = porLibro(n.frases);
+    h += `<div class="muted">${n.tipo === 'polo' ? 'Polo' : 'Tema'} · ${Object.keys(m).length} libros · ${n.frases.length} frases</div>`;
+    if (n.tipo === 'polo') h += `<p class="muted">La diversificación no es un tema sino dos polos que se repelen. Cada libro tira hacia lo que
+      defiende (un modelo local clasificó cada frase); el que dice las dos cosas queda en medio.</p>`;
+    for (const [l, fs] of Object.entries(m))
+      h += `<details${Object.keys(m).length < 8 ? ' open' : ''}><summary>${esc(l)} <span class="muted">(${fs.length})</span></summary>
+        <ul>${fs.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+  }
+  $('#side').innerHTML = h; $('#side').scrollTop = 0; bind();
+}
+</script>
+</body>
+</html>
